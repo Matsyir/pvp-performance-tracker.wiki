@@ -4,41 +4,22 @@ Tracks PvP performance by keeping track of various stats. Only useful for 1v1 Pv
 
 **1.** Tracks if you successfully hit your opponent off-pray or not. For example, if your opponent is using protect from melee, you must hit him with magic or ranged for a successful off-pray hit.
 
-**2.** Tracks deserved damage. Every hit, this looks at you and your opponent's current gear, and calculates average damage based on accuracy, strength, & prayers. This does **not** track your *actual* hits in any way, it doesn't involve hitsplats. More in-depth details on both of these stats below.
+**2.** Tracks deserved damage. Every hit, this looks at you and your opponent's current gear, and calculates average damage based on accuracy, strength, & prayers. This does **not** track your *actual* hits in any way, it doesn't involve hitsplats.
 
-The vast majority of the deserved damage statistic was not implemented by myself, it was created by [Mazhar, @maz_rs on twitter](https://twitter.com/maz_rs), [@voiderman1337](https://github.com/voiderman1337) on github. Massive thanks to him, I think it really brings this plugin together since the off-pray hits alone can be misleading in a few relatively common cases.
+**3.** Tracks damage dealt. Looks at hitsplats on both players and keeps a count of damage dealt.
 
-## Note about the recent 1v1 Tournament:
+**4.** Tracks magic hit "luck". Looks at how many magic attacks you hit (as opposed to splashing), and how many attacks you deserved to hit.
 
-The plugin is perfect to practice/improve for this type of tournament, it was great to see it used & discussed so much. It was a great stress-test to verify that everything is working. The plugin isn't perfect due to the available data we have to make these estimations, but for the most part it should have been accurate for the tournament. All the gear used is supported. Aside from some previously known minor issues (listed below), we found that special attacks outside of LMS were not detected properly, and therefore had invalid damage. This *could* make a significant difference in the outcome of deserved damage - so it was a fairly important problem. But, the issue was present for both players, so in most cases it shouldn't have made much of a difference. At least it only affected special attacks - any other regular attack should have worked as intended. This has since been fixed. Thanks once again to Mazhar for noticing the bug and helping to test solutions.
+More in-depth details on all of these stats below. If you are using the plugin outside LMS, be sure to check the configuration and set the stats, ring, and crossbow ammo according to what's more likely going to be used.
 
-It's worth noting you should set the config to use the same ammo as you are for most accurate results.
-
+Massive thanks to [Mazhar, @maz_rs on twitter](https://twitter.com/maz_rs), [@voiderman1337](https://github.com/voiderman1337) on github for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - deserved damage was mostly done by him, and that is definitely the most informative statistic of the plugin.
 
 ------------------------------------------------------
-Current Fight overlay (the *2 mins* label is an unrelated in-game overlay):
+![Plugin Overview Image](https://i.imgur.com/CRYaV6V.png)
+[Gif of LMS gameplay (outdated)](https://gfycat.com/LittleCompleteGannet)
+Here's a full 10 min match if you want to see more (outdated): https://youtu.be/Qthc9ctj2GA
 
-![Overlay Image](https://i.imgur.com/LhNSB5W.png)
-
-
-Fight history panel:
-
-![Panel Image](https://i.imgur.com/wYorhLe.png)
-
-
-[Gif of LMS gameplay (pre-deserved damage tracker)](https://gfycat.com/LittleCompleteGannet)
-
-Here's a full 10 min match if you want to see more (pre-deserved damage tracker): https://youtu.be/Qthc9ctj2GA
-
-Config options:
-
-![Image of config options](https://i.imgur.com/SqdE9Em.png)
-
-Detailed tooltips:
-
-![Tooltip example](https://i.imgur.com/zQOIg9W.png)
-
-Note that I was not using 'Use Simple Overlay' and 'Show Overlay Title' in the gif/video. With Simple Overlay, it only shows the RSN and off-pray percentage, no fraction and no deserved damage (but they will still be in the panel).
+Note that I was not using 'Use Simple Overlay' and 'Show Overlay Title' in the gif/video. With Simple Overlay, it only shows the RSN and off-pray percentage, not all statistics (but they will still be in the panel).
 
 ## General notes
 A component I'm not 100% confident of, although it works very well from the testing I've done so far: target selection. It all comes from the `onInteractingChanged` event, which can have some odd behaviour sometimes since following or trading will also trigger this event. Attacking someone already in combat will also trigger this event. I put a few different checks to validate and ignore this event depending on the state, but I'm sure are other ways it can be improved I didn't think about.
@@ -50,11 +31,6 @@ The stats are displayed as such: "successful off-pray hits / total attacks (succ
 
 ### Supported Weapons (Off-pray hits)
 It would take forever to make a nicely formatted list of these, and on top of that many weapon animations are re-used, so more than I know are supported. Check out the variable names & comments in [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/AnimationID.java) for a full breakdown of supported weapons/what I've tested. All LMS gear should be supported, as well as general popular pking gear, including some less common weapons like anchor, the 4 godsword specs, revenant weapons, dmace, etc. Basically all F2P weapons should be supported as well but I don't think this would be useful for F2P. There are surely some uncommon but relevant weapons or specs I forgot about so feel free to submit those as an issue if you notice it in a fight, or not mentioned in the file.
-
-### Known unsupported weapons (Off-pray hits)
-Not because they can't work, simply because I don't have their AnimationIDs.
-- **Nightmare staves** and their specs: probably works for any spell cast, but not certainly. Specs I definitely don't have.
-- **Inquisitor's mace**: It probably re-uses simple animations that are supported, but I can't be sure.
 
 ## Statistic #2: Deserved Damage
 This directly takes all of you and your opponent's gear, calculates the total stats, and gives you an average damage value, using OSRS accuracy/damage calculations, depending on opponent's gear, pray, if you're using a special attack, among other factors. It does not involve hitsplats in any way, does not look at actual damage dealt. It only calculates average "deserved" damage. This is also displayed on the overlay & panel, on the 3rd line, showing the cumulative value for that fight and the difference with the opponent. For example, if you've dealt 3 attacks, granting 14, 9, and 12 damage respectively, you'd have 35 total deserved damage. If your opponent had 40 damage at the time, your deserved damage would be displayed as "35 (-5)".
@@ -105,11 +81,19 @@ Ammo is either specified in config, or assumed. LMS uses regular diamond bolts (
 - Dragon Darts
 
 #### Mage
-Based on animations, which are re-used for many spells, so can't be fully accurate. Other sets of spells could be added but it's tedious. Submit an issue if you'd make use of more.
+Based on animations, which are re-used for many spells, so can't be fully accurate. Other sets of spells could be added but it's tedious. Submit an issue if you'd make use of more. Currently, tome of fire and smoke battlestaff have no effect on deserved damage.
 - Ice Barrage (Any multi-target ancient spell will use ice barrage damage - yes, even *smoke burst*, can't currently differentiate)
 - Ice Blitz (Any single-target ancient spell will use ice blitz damage)
+- Fire Surge/Wave/Blast (Any elemental variant will use fire, and fire strike will be treated as fire blast since they use the same animation)
 
-Since these are currently the only specified spells, anything that isn't a multi-target ancient spell will use ice blitz damage to avoid being completely off.
+## Statistic #3: Damage Dealt
+This is very straightforward, it is actual damage dealt, looking at hitsplats. This should be completely reliable, even if the attack animation is unknown. The only thing that would cause this to fail is if the player runs far enough so that they aren't rendered at all while they get hit. It is displayed with the difference compared to the opponent, similarly to deserved damage.
+
+## Statistic #4: Magic Hit "Luck"
+This tracks how many magic attacks you successfully hit, in other words, attacks where you _don't_ splash. It also tracks your magic accuracy every magic attack, and saves "deserved" number of successful magic hits. So for example, if you have 7/8.3 as this statistic, then you hit 7 attacks while you deserved ~8.3, meaning you were slightly unlucky with splashes.
+
+## Fight Log
+When you click on a fight, it will open up a new window displaying a table of all attacks dealt during the fight for both player, including as many details as possible like attack style, minimum/maximum hit, accuracy, average hit, was it a special attack, was it off-pray, etc. This should be relatively straightforward to use if you want to.
 
 ## Known issues
 - Occasionally, certain attacks won't be counted when attacking each other at the same time, since their animation will be cancelled and the attack will go undetected. Since attack styles are currently determined using animations, I don't think it's possible to fix at the moment. This has only been seen with Ahrim's staff, but it's a rare occurence. It must be possible with other weapons. This is probably related to 'blocking' animations caused by getting hit while wearing a shield/book.
@@ -117,5 +101,18 @@ Since these are currently the only specified spells, anything that isn't a multi
 - **Darts will often not get counted** as their animation can last longer than their attack so the animation doesn't change in sync with the attacks. I don't think this can currently be fixed with how attack styles are determined. This probably happens with other fast weapons I haven't found yet. Blowpipe works fine.
 - There is no attempt to support multi at the moment, but I would assume it works to a certain extent, on 1 opponent at a time.
 - Attacks before both players took part of the fight are not saved. This is an unintended consequence of preventing unrelated interactions during a fight being interpreted as getting a new target/starting a new fight.
+
+## Known unsupported weapon animations
+Not because they can't work, simply because I don't have their AnimationIDs.
+- **Nightmare staves** and their specs: probably works for any spell cast, but not certainly. Specs I definitely don't have.
+- **Inquisitor's mace**: It probably re-uses simple animations that are supported, but I can't be sure.
+
+## Known unsupported special effects
+Not because they can't work, only because it's tedious manual implementation and it hasn't been done yet.
+- Void set effects
+- Tome Of Fire damage boost
+- Smoke Battlestaff damage boost
+- Justiciar defence boost
+
 ------------------------------------------------------
 I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well.
