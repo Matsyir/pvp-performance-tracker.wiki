@@ -15,8 +15,11 @@ More in-depth details on all of these stats below. If you are using the plugin o
 Massive thanks to [Mazhar, @maz_rs on twitter](https://twitter.com/maz_rs), [@voiderman1337](https://github.com/voiderman1337) on github for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - deserved damage was mostly done by him, and that is definitely the most informative statistic of the plugin.
 
 ------------------------------------------------------
+UI Overview:
+
 ![Plugin Overview Image](https://i.imgur.com/CRYaV6V.png)
 [Gif of LMS gameplay (outdated)](https://gfycat.com/LittleCompleteGannet)
+
 Here's a full 10 min match if you want to see more (outdated): https://youtu.be/Qthc9ctj2GA
 
 Note that I was not using 'Use Simple Overlay' and 'Show Overlay Title' in the gif/video. With Simple Overlay, it only shows the RSN and off-pray percentage, not all statistics (but they will still be in the panel).
