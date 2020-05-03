@@ -8,7 +8,7 @@ Tracks PvP performance by keeping track of various stats. Only useful for 1v1 Pv
 
 **3.** Tracks damage dealt. Looks at hitsplats on both players and keeps a count of damage dealt.
 
-**4.** Tracks magic hit "luck". Looks at how many magic attacks you hit (as opposed to splashing), and how many attacks you deserved to hit.
+**4.** Tracks successful magic hits. Looks at how many magic attacks you hit (as opposed to splashing), and how many attacks you deserved to hit.
 
 More in-depth details on all of these stats below. If you are using the plugin outside LMS, be sure to check the configuration and set the stats, ring, and crossbow ammo according to what's more likely going to be used.
 
@@ -92,7 +92,7 @@ Based on animations, which are re-used for many spells, so can't be fully accura
 ## Statistic #3: Damage Dealt
 This is very straightforward, it is actual damage dealt, looking at hitsplats. This should be completely reliable, even if the attack animation is unknown. The only thing that would cause this to fail is if the player runs far enough so that they aren't rendered at all while they get hit. It is displayed with the difference compared to the opponent, similarly to deserved damage.
 
-## Statistic #4: Magic Hit "Luck"
+## Statistic #4: Magic Hits
 This tracks how many magic attacks you successfully hit, in other words, attacks where you _don't_ splash. It also tracks your magic accuracy every magic attack, and saves "deserved" number of successful magic hits. So for example, if you have 7/8.3 as this statistic, then you hit 7 attacks while you deserved ~8.3, meaning you were slightly unlucky with splashes.
 
 ## Fight Log
