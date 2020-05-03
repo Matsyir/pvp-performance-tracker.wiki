@@ -115,7 +115,6 @@ Not because they can't work, only because it's tedious manual implementation and
 - Void set effects
 - Tome Of Fire damage boost
 - Smoke Battlestaff damage boost
-- Justiciar defence boost
 
 ------------------------------------------------------
 I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well.
