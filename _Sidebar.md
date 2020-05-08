@@ -6,3 +6,4 @@
   * [Stat #4: Magic Hits](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-4-magic-hits)
   * [Fight log](https://github.com/Matsyir/pvp-performance-tracker/wiki#fight-log)
   * [Known Issues](https://github.com/Matsyir/pvp-performance-tracker/wiki#known-issues)
+  * [Troubleshooting](https://github.com/Matsyir/pvp-performance-tracker/wiki#troubleshooting)
