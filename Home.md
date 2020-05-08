@@ -14,6 +14,8 @@ More in-depth details on all of these stats below. If you are using the plugin o
 
 Massive thanks to [Mazhar, @maz_rs on twitter](https://twitter.com/maz_rs), [@voiderman1337](https://github.com/voiderman1337) on github for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - deserved damage was mostly done by him, and that is definitely the most informative statistic of the plugin.
 
+If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598`.
+
 ------------------------------------------------------
 UI Overview:
 
@@ -99,15 +101,14 @@ This tracks how many magic attacks you successfully hit, in other words, attacks
 When you click on a fight, it will open up a new window displaying a table of all attacks dealt during the fight for both player, including as many details as possible like attack style, minimum/maximum hit, accuracy, average hit, was it a special attack, was it off-pray, etc. This should be relatively straightforward to use if you want to.
 
 ## Known issues
-- Occasionally, certain attacks won't be counted when attacking each other at the same time, since their animation will be cancelled and the attack will go undetected. Since attack styles are currently determined using animations, I don't think it's possible to fix at the moment. This has only been seen with Ahrim's staff, but it's a rare occurence. It must be possible with other weapons. This is probably related to 'blocking' animations caused by getting hit while wearing a shield/book.
-- **Double deaths *not* on the same tick are not tracked.** This can be fixed using the onPlayerDeath event - it's changing how the existing code works around deaths that is tricky.  
-- **Darts will often not get counted** as their animation can last longer than their attack so the animation doesn't change in sync with the attacks. I don't think this can currently be fixed with how attack styles are determined. This probably happens with other fast weapons I haven't found yet. Blowpipe works fine.
+- **Occasionally, certain attacks won't be counted**, since their animation will be cancelled/stalled and the attack will go undetected. Since attack styles are currently determined using animations, I don't think it's possible to fix at the moment. This is uncommonly seen with Ice Barrage, and very common when using darts on rapid. You can notice this happen if you attack, but don't see any changes to stats (except damage dealt, which does not rely on animations). **It's rare enough that it's not too significant of a problem.**
+- **Double deaths *not* on the same tick are not tracked.** This can be fixed using the onPlayerDeath event - it's changing how the existing code works around deaths that is tricky.
 - There is no attempt to support multi at the moment, but I would assume it works to a certain extent, on 1 opponent at a time.
 - Attacks before both players took part of the fight are not saved. This is an unintended consequence of preventing unrelated interactions during a fight being interpreted as getting a new target/starting a new fight.
 
 ## Known unsupported weapon animations
 Not because they can't work, simply because I don't have their AnimationIDs.
-- **Nightmare staves** and their specs: probably works for any spell cast, but not certainly. Specs I definitely don't have.
+- **Nightmare staves** and their specs: probably works for most spell casts, but not certainly. Specs I definitely don't have.
 - **Inquisitor's mace**: It probably re-uses simple animations that are supported, but I can't be sure.
 
 ## Known unsupported special effects
@@ -116,5 +117,9 @@ Not because they can't work, only because it's tedious manual implementation and
 - Tome Of Fire damage boost
 - Smoke Battlestaff damage boost
 
+## Troubleshooting
+- If the plugin isn't working and fails to launch or create the panel, go to the config, hit "Reset", and then turn the plugin off and on again. This should resolve any data-related problems.
+- If you get lag spikes upon a fight ending, it will help to reduce the limit in the config, or reset your fight history (by right-clicking the total stats panel).
+
 ------------------------------------------------------
-I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well.
+I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598`.
