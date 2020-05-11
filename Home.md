@@ -46,7 +46,7 @@ This also is not 100% reliable, but it too should work in the vast majority of c
 
 The damage calculations can be found all across [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/PvpDamageCalc.java). Range Ammo Data is in [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/RangeAmmoData.java). 
 
-**Stats are currently assumed for both the player and opponent**, using potted LMS stats: 118 Attack/Strength, 75 Defence, 112 Range, 99 Magic
+**Stats are currently fixed for both the player and opponent**, they can be changed from the config, but the default is potted LMS stats: 118 Attack/Strength, 75 Defence, 112 Range, 99 Magic
 ### Supported Weapons (Deserved Damage)
 All weapon & gear stats are loaded dynamically. The exceptions to this are stats for rings and ammo (bolts/arrows), and base magic spell damage. We can't detect what bolts/rings are used, and we must manually hardcode all base spell damage. Special attacks with damage or accuracy modifiers also have to be manually hardcoded.
 #### Melee - Supported special attacks:
@@ -120,6 +120,14 @@ Not because they can't work, only because it's tedious manual implementation and
 ## Troubleshooting
 - If the plugin isn't working and fails to launch or create the panel, go to the config, hit "Reset", and then turn the plugin off and on again. This should resolve any data-related problems.
 - If you get lag spikes upon a fight ending, it will help to reduce the limit in the config, or reset your fight history (by right-clicking the total stats panel).
+
+## Version History
+- **1.0-SNAPSHOT** _[2020/03/13]:_ Basic initial release: Off-pray stats only - with overlay & panel
+- **1.0** _[2020/03/25]:_ New statistic: Deserved damage, save fights across restarts, various optimizations
+- **1.1** _[2020/03/30]:_ Major fix: Deserved damage was making calculations with gear from 1 tick in the past, so it was invalid. Now fixed
+- **1.2** _[2020/04/19]:_ Significant fix: special attacks outside of LMS were not detected since we were only checking for LMS-specific ItemIDs
+- **1.3** _[2020/05/02]:_ Big content update: two new stats: damage dealt, magic hits 'luck', and the fight log which displays all attacks in a table. Config additions and various other minor improvements
+- **1.3.1** _[2020/05/08]:_ Minor fix: for some users, the fight history data was corrupted and was unable to be loaded, causing the plugin to be unable to launch. This was changed so the data should automatically get reset if it fails to be loaded, allowing users to continue using the plugin
 
 ------------------------------------------------------
 I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598`.
