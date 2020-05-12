@@ -111,15 +111,17 @@ Not because they can't work, simply because I don't have their AnimationIDs.
 - **Nightmare staves** and their specs: probably works for most spell casts, but not certainly. Specs I definitely don't have.
 - **Inquisitor's mace**: It probably re-uses simple animations that are supported, but I can't be sure.
 
-## Known unsupported special effects
-Not because they can't work, only because it's tedious manual implementation and it hasn't been done yet.
-- Void set effects
-- Tome Of Fire damage boost
-- Smoke Battlestaff damage boost
-
 ## Troubleshooting
 - If the plugin isn't working and fails to launch or create the panel, go to the config, hit "Reset", and then turn the plugin off and on again. This should resolve any data-related problems.
 - If you get lag spikes upon a fight ending, it will help to reduce the limit in the config, or reset your fight history (by right-clicking the total stats panel).
+
+## Data Import/Export
+If you're switching PCs or use multiple PCs and would like to include your fight history in both clients, you'll need to manually import it, since it is only saved on the initial PC. Here's how:
+1. On your initial PC where you have stats saved, right click the total stats panel, click "Export Fight History", and that will copy the data to your clipboard.
+2. Paste the data into a text document and save that to the cloud where you can access it from your new PC, or transfer files however you prefer.
+3. On your new PC, right click the total stats panel and click "Import Fight History", paste the data, and press OK. The data should be imported from there and added to any existing stats.
+
+The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker/FightHistoryData.json` - you may also replace this file entirely, this would be easy if you use FTP on your network.
 
 ## Version History
 - **1.0-SNAPSHOT** _[2020/03/13]:_ Basic initial release: Off-pray stats only - with overlay & panel
@@ -128,6 +130,7 @@ Not because they can't work, only because it's tedious manual implementation and
 - **1.2** _[2020/04/19]:_ Significant fix: special attacks outside of LMS were not detected since we were only checking for LMS-specific ItemIDs
 - **1.3** _[2020/05/02]:_ Big content update: two new stats: damage dealt, magic hits 'luck', and the fight log which displays all attacks in a table. Config additions and various other minor improvements
 - **1.3.1** _[2020/05/08]:_ Minor fix: for some users, the fight history data was corrupted and was unable to be loaded, causing the plugin to be unable to launch. This was changed so the data should automatically get reset if it fails to be loaded, allowing users to continue using the plugin
+- **1.3.2** _[2020/05/12]:_ Minor changes: Stopped using config storage to store fight history data and logs. This means the data won't automatically save across different PCs, but you can achieve that with the import/export functionality. It also means many more fights can be reliably saved, and the data should never get corrupted with normal use. Also added void, tome of fire, and smoke battlestaff buffs to deserved damage.
 
 ------------------------------------------------------
 I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598`.
