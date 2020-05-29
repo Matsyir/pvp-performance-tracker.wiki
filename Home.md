@@ -14,6 +14,8 @@ More in-depth details on all of these stats below. If you are using the plugin o
 
 Massive thanks to [Mazhar, @maz_rs on twitter](https://twitter.com/maz_rs), [@voiderman1337](https://github.com/voiderman1337) on github for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - deserved damage was mostly done by him, and that is definitely the most informative statistic of the plugin.
 
+### This plugin is created for the official RuneLite client only, so please refrain from contacting me for issues unrelated to RuneLite.
+
 If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598`.
 
 ------------------------------------------------------
@@ -114,6 +116,8 @@ Not because they can't work, simply because I don't have their AnimationIDs.
 ## Troubleshooting
 - If the plugin isn't working and fails to launch or create the panel, go to the config, hit "Reset", and then turn the plugin off and on again. This should resolve any data-related problems.
 - If you get lag spikes upon a fight ending, it will help to reduce the limit in the config, or reset your fight history (by right-clicking the total stats panel).
+
+**This plugin is created for the official RuneLite client only, so please refrain from contacting me for issues unrelated to RuneLite.**
 
 ## Data Import/Export
 If you're switching PCs or use multiple PCs and would like to include your fight history in both clients, you'll need to manually import it, since it is only saved on the initial PC. Here's how:
