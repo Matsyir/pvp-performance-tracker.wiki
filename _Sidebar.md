@@ -4,6 +4,7 @@
     * [Supported Weapons](https://github.com/Matsyir/pvp-performance-tracker/wiki#supported-weapons-deserved-damage)
   * [Stat #3: Damage dealt](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-3-damage-dealt)
   * [Stat #4: Magic Hits](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-4-magic-hits)
+  * [Stat #5: Offensive Prayers](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-5-offensive-prayers)
   * [Fight log](https://github.com/Matsyir/pvp-performance-tracker/wiki#fight-log)
   * [Known Issues](https://github.com/Matsyir/pvp-performance-tracker/wiki#known-issues)
   * [Troubleshooting](https://github.com/Matsyir/pvp-performance-tracker/wiki#troubleshooting)
