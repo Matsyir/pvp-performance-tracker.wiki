@@ -10,6 +10,8 @@ Tracks PvP performance by keeping track of various stats. Only useful for 1v1 Pv
 
 **4.** Tracks successful magic hits. Looks at how many magic attacks you hit (as opposed to splashing), and how many attacks you deserved to hit.
 
+**5.** Tracks successful offensive prayer usage. For example, using Rigour or Eagle Eye while ranging is a successful offensive prayer, but Augury while ranging is not. This data is only available for the client player, so opponents have no data.
+
 More in-depth details on all of these stats below. If you are using the plugin outside LMS, be sure to check the configuration and set the stats, ring, and crossbow ammo according to what's more likely going to be used.
 
 Massive thanks to [Mazhar, @maz_rs on twitter](https://twitter.com/maz_rs), [@voiderman1337](https://github.com/voiderman1337) on github for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - deserved damage was mostly done by him, and that is definitely the most informative statistic of the plugin.
@@ -88,7 +90,7 @@ Ammo is either specified in config, or assumed. LMS uses regular diamond bolts (
 - Dragon Darts
 
 #### Mage
-Based on animations, which are re-used for many spells, so can't be fully accurate. Other sets of spells could be added but it's tedious. Submit an issue if you'd make use of more. Currently, tome of fire and smoke battlestaff have no effect on deserved damage.
+Based on animations, which are re-used for many spells, so can't be fully accurate. Other sets of spells could be added but it's tedious. Submit an issue if you'd make use of more.
 - Ice Barrage (Any multi-target ancient spell will use ice barrage damage - yes, even *smoke burst*, can't currently differentiate)
 - Ice Blitz (Any single-target ancient spell will use ice blitz damage)
 - Fire Surge/Wave/Blast (Any elemental variant will use fire, and fire strike will be treated as fire blast since they use the same animation)
@@ -98,6 +100,18 @@ This is very straightforward, it is actual damage dealt, looking at hitsplats. T
 
 ## Statistic #4: Magic Hits
 This tracks how many magic attacks you successfully hit, in other words, attacks where you _don't_ splash. It also tracks your magic accuracy every magic attack, and saves "deserved" number of successful magic hits. So for example, if you have 7/8.3 as this statistic, then you hit 7 attacks while you deserved ~8.3, meaning you were slightly unlucky with splashes.
+
+## Statistic #5: Offensive Prayers
+This tracks how many offensive prayers you got successfully. Displayed similarly to successful off-pray attacks: successfulOffensivePrayerCount / totalAttackCount (success%). This data is only available for the client player, not opponents.
+
+The following offensive prayers are tracked:
+
+**Melee**: Piety, Ultimate Strength
+
+**Ranged**: Rigour, Eagle Eye
+
+**Magic**: Augury, Mystic Might
+
 
 ## Fight Log
 When you click on a fight, it will open up a new window displaying a table of all attacks dealt during the fight for both players, including as many details as possible like attack style, minimum/maximum hit, accuracy, average hit, was it a special attack, was it off-pray, etc. This should be relatively straightforward to use if you want to.
@@ -135,6 +149,7 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 - **1.3** _[2020/05/02]:_ Big content update: two new stats: damage dealt, magic hits 'luck', and the fight log which displays all attacks in a table. Config additions and various other minor improvements
 - **1.3.1** _[2020/05/08]:_ Minor fix: for some users, the fight history data was corrupted and was unable to be loaded, causing the plugin to be unable to launch. This was changed so the data should automatically get reset if it fails to be loaded, allowing users to continue using the plugin
 - **1.3.2** _[2020/05/12]:_ Minor changes: Stopped using config storage to store fight history data and logs. This means the data won't automatically save across different PCs, but you can achieve that with the import/export functionality. It also means many more fights can be reliably saved, and the data should never get corrupted with normal use. Also added void, tome of fire, and smoke battlestaff buffs to deserved damage.
+- **1.3.3** _[2020/09/15]:_ New statistic: offensive prayer tracking (for the player only). Fixed a bug that triggered a modal on initial load/installation, and removed that modal entirely since even when working as expected it could have odd behavior during client load on Mac.
 
 ------------------------------------------------------
 I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598`.
