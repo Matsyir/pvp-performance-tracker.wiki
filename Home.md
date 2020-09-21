@@ -21,9 +21,10 @@ Massive thanks to [Mazhar, @maz_rs on twitter](https://twitter.com/maz_rs), [@vo
 If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598`.
 
 ------------------------------------------------------
-UI Overview:
+UI Overview (slightly outdated, from 1.3.2):
 
 ![Plugin Overview Image](https://i.imgur.com/CRYaV6V.png)
+
 [Gif of LMS gameplay (outdated)](https://gfycat.com/LittleCompleteGannet)
 
 Here's a full 10 min match if you want to see more (outdated): https://youtu.be/Qthc9ctj2GA
@@ -149,7 +150,8 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 - **1.3** _[2020/05/02]:_ Big content update: two new stats: damage dealt, magic hits 'luck', and the fight log which displays all attacks in a table. Config additions and various other minor improvements
 - **1.3.1** _[2020/05/08]:_ Minor fix: for some users, the fight history data was corrupted and was unable to be loaded, causing the plugin to be unable to launch. This was changed so the data should automatically get reset if it fails to be loaded, allowing users to continue using the plugin
 - **1.3.2** _[2020/05/12]:_ Minor changes: Stopped using config storage to store fight history data and logs. This means the data won't automatically save across different PCs, but you can achieve that with the import/export functionality. It also means many more fights can be reliably saved, and the data should never get corrupted with normal use. Also added void, tome of fire, and smoke battlestaff buffs to deserved damage.
-- **1.3.3** _[2020/09/15]:_ New statistic: offensive prayer tracking (for the player only). Fixed a bug that triggered a modal on initial load/installation, and removed that modal entirely since even when working as expected it could have odd behavior during client load on Mac.
+- **1.3.3** _[2020/09/15]:_ New statistic: offensive prayer tracking (for the player only). Fixed a bug that triggered a modal on initial load/installation, and removed that modal entirely since even when working as expected it could have odd behavior during client load on Mac. Also added config sections to make the config more intuitive/less cluttered.
+- **1.3.4** _[2020/09/18]:_ Minor fix: There was a bug where if you or another player attacked _anything_ after interacting with each other (by following, trading, teleothering, etc), the plugin would assume you started fighting them and track your attacks as a fight against them. There was a check put in place to prevent this from happening.
 
 ------------------------------------------------------
 I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598`.
