@@ -31,8 +31,6 @@ UI Overview (slightly outdated, from 1.3.2):
 
 Here's a full 10 min match if you want to see more (outdated): https://youtu.be/Qthc9ctj2GA
 
-Note that I was not using 'Use Simple Overlay' and 'Show Overlay Title' in the gif/video. With Simple Overlay, it only shows the RSN and off-pray percentage, not all statistics (but they will still be in the panel).
-
 ## General notes
 A component I'm not 100% confident of, although it works very well from the testing I've done so far: target selection. It all comes from the `onInteractingChanged` event, which can have some odd behaviour sometimes since following or trading will also trigger this event. Attacking someone already in combat will also trigger this event. I put a few different checks to validate and ignore this event depending on the state, but I'm sure are other ways it can be improved I didn't think about.
 
