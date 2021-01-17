@@ -1,10 +1,10 @@
 # PvP Performance Tracker
 
-Tracks PvP performance by keeping track of various stats. Only useful for 1v1 PvP fights that involve overhead prayers and/or gear switching, LMS being the perfect example. Multi will cause problems. Potentially inaccurate outside of LMS. 
+Tracks PvP performance by keeping track of various stats. Only useful for 1v1 PvP fights that involve overhead prayers and/or gear switching, Last Man Standing being the perfect example. Multi will cause problems. Potentially inaccurate outside of LMS. 
 
 **1.** Tracks if you successfully hit your opponent off-pray or not. For example, if your opponent is using protect from melee, you must hit him with magic or ranged for a successful off-pray hit.
 
-**2.** Tracks deserved damage. Every hit, this looks at you and your opponent's current gear, and calculates average damage based on accuracy, strength, & prayers. This does **not** track your *actual* hits in any way, it doesn't involve hitsplats.
+**2.** Tracks deserved damage. Every hit, this looks at you and your opponent's current gear, and calculates average damage based on accuracy, max hit, & prayers. This does **not** track your *actual* hits in any way, it doesn't involve hitsplats.
 
 **3.** Tracks damage dealt. Looks at hitsplats on both players and keeps a count of damage dealt.
 
