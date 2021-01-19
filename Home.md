@@ -122,6 +122,7 @@ When you click on a fight, it will open up a new window displaying a table of al
 ## Fight Analysis/Fight Merge
 **THIS WIKI SECTION IS UNDER CONSTRUCTION. INFO/GUIDE COMING SOON.**
 
+NOT YET RELEASED, coming soon:
 This panel is used to merge two opposing fighters' fight data in order to get more accurate stats about the fight, since some data is only available client-side. Both data entries should come from the same fight, but from two different clients. Fighter 2 is Fighter 1's opponent. Right click a fight in order to copy its data.
 
 ## Known issues
