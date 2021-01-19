@@ -119,11 +119,16 @@ This is also straightforward to use, this feature tracks all increases in the ma
 ## Fight Log
 When you click on a fight, it will open up a new window displaying a table of all attacks dealt during the fight for both players, including as many details as possible like attack style, minimum/maximum hit, accuracy, average hit, was it a special attack, was it off-pray, etc. This should be relatively straightforward to use if you want to.
 
+## Fight Analysis/Fight Merge
+**THIS WIKI SECTION IS UNDER CONSTRUCTION. INFO/GUIDE COMING SOON.**
+
+This panel is used to merge two opposing fighters' fight data in order to get more accurate stats about the fight, since some data is only available client-side. Both data entries should come from the same fight, but from two different clients. Fighter 2 is Fighter 1's opponent. Right click a fight in order to copy its data.
+
 ## Known issues
 - **Occasionally, certain attacks won't be counted**, since their animation will be cancelled/stalled and the attack will go undetected. Since attack styles are currently determined using animations, I don't think it's possible to fix at the moment. This is uncommonly seen with Ice Barrage, and very common when using darts on rapid. You can notice this happen if you attack, but don't see any changes to stats (except damage dealt, which does not rely on animations). **It's rare enough that it's not too significant of a problem.**
-- **Double deaths *not* on the same tick are not tracked.** This can be fixed using the onPlayerDeath event - it's changing how the existing code works around deaths that is tricky.
+- **Double deaths are not tracked.** This can be fixed using the onPlayerDeath event - it's changing how the existing code works around deaths that is tricky.
 - There is no attempt to support multi at the moment, but I would assume it works to a certain extent, on 1 opponent at a time.
-- Attacks before both players took part of the fight are not saved. This is an unintended consequence of preventing unrelated interactions during a fight being interpreted as getting a new target/starting a new fight.
+- Attacks before both players attacked each-other are not saved. This is an unintended consequence of preventing unrelated interactions during a fight being interpreted as getting a new target/starting a new fight. (2021/01/19 update: This may have accidentally been fixed at some point, I haven't seen it in a while, but I'm not sure)
 
 ## Known unsupported weapon animations
 Not because they can't work, simply because I don't have their AnimationIDs.
