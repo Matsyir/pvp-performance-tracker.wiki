@@ -120,24 +120,29 @@ This is also straightforward to use, this feature tracks all increases in the ma
 When you click on a fight, it will open up a new window displaying a table of all attacks dealt during the fight for both players, including as many details as possible like attack style, minimum/maximum hit, accuracy, average hit, was it a special attack, was it off-pray, etc. This should be relatively straightforward to use if you want to.
 
 ## Fight Analysis/Fight Merge
-**THIS WIKI SECTION IS UNDER CONSTRUCTION. INFO/GUIDE COMING SOON.**
+This panel is used to merge two opposing fighters' fight data in order to get more accurate stats about the fight, since some data is only available client-side. Both data entries should come from the same fight, but from two different clients.
 
-### To send data:
-* Step 1: Copy Fight Data to clipboard
+### To copy/send data:
+* Step 1: Copy Fight Data to clipboard (right click option)
   * ![Send data step 1](https://i.imgur.com/6q52w68.png)
-* Step 2: Feel free to send data to opponent via whichever messaging/file transfer platform you prefer.
+* Step 2: Send data to opponent via whichever messaging/file transfer platform you prefer.
   * Discord message info: Unfortunately, the fight data will most likely be over 2,000 characters, so it can't directly be sent as text on Discord. However, Discord supports attachments, and pasting the data in Discord will instantly put it into a text file which can easily be downloaded and copied. This is the most convenient way. You should be safe from malicious files as long as you only open **text files** in **text editors**. If you're comfortable with that, then the following image is fine, just upload. If random text files scare you or your opponent, I would recommend using [pastebin](https://pastebin.com/).
   * ![Send data step 2](https://i.imgur.com/a0RpMHz.png)
 
 ### To setup a merge:
 * Step 1: Open the fight analysis panel
-  * If you want to merge one of your fights, you can right click the fight and copy the data that way.
+  * If you want to merge one of your fights, you can right click the fight and open the Fight Analysis panel with your data already filled in. If you didn't participate in the fight, you can find the same right click option on the "Total Stats Panel" at the top. You won't get right click options if your mouse is hovering over the text/stats, you need to be on empty space in between.
+  * ![Merge setup step 1](https://i.imgur.com/4lqraMy.png)
 * Step 2: Fill in both fight data fields, and click the merge button.
 
-WIP.
+Voila! The fights should be merged if the data was valid and came from the same fight, from two clients as expected.
 
-NOT YET RELEASED, coming soon:
-This panel is used to merge two opposing fighters' fight data in order to get more accurate stats about the fight, since some data is only available client-side. Both data entries should come from the same fight, but from two different clients. Fighter 2 is Fighter 1's opponent. Right click a fight in order to copy its data.
+![Merged results](https://i.imgur.com/MBPRowh.png)
+
+When using this, the following stats are applied to deserved damage & deserved magic hits:
+* Offensive prayers, instead of always being correct
+* Boosted or drained levels (e.g from brewing down), instead of using config stats
+* The magic defence buff from Augury, instead of assuming Piety/Rigour while getting maged (if you have augury enabled, you get 1.25x magedef & def, and 1.25x def otherwise)
 
 ## Known issues
 - **Occasionally, certain attacks won't be counted**, since their animation will be cancelled/stalled and the attack will go undetected. Since attack styles are currently determined using animations, I don't think it's possible to fix at the moment. This is uncommonly seen with Ice Barrage, and very common when using darts on rapid. You can notice this happen if you attack, but don't see any changes to stats (except damage dealt, which does not rely on animations). **It's rare enough that it's not too significant of a problem.**
@@ -175,6 +180,7 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 - **1.3.3** _[2020/09/15]:_ New statistic: offensive prayer tracking (for the player only). Fixed a bug that triggered a modal on initial load/installation, and removed that modal entirely since even when working as expected it could have odd behavior during client load on Mac. Also added config sections to make the config more intuitive/less cluttered.
 - **1.3.4** _[2020/09/18]:_ Minor fix: There was a bug where if you or another player attacked _anything_ after interacting with each other (by following, trading, teleothering, etc), the plugin would assume you started fighting them and track your attacks as a fight against them. There was a check put in place to prevent this from happening.
 - **1.3.5** _[2021/01/13]:_ Added HP healed statistic, "config warning" to make sure users acknowledge that there is a config, and saved more data for an upcoming feature.
+- **1.3.6** _[2021/01/20]:_ Added fight analysis/merge, Fight Log Detail panel, option to copy fight as Discord msg, changed "Magic Hit Luck" formatting.
 
 ------------------------------------------------------
 I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598` (don't add, just DM - if you need a common server to DM, join the official Runelite discord).
