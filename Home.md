@@ -122,6 +122,20 @@ When you click on a fight, it will open up a new window displaying a table of al
 ## Fight Analysis/Fight Merge
 **THIS WIKI SECTION IS UNDER CONSTRUCTION. INFO/GUIDE COMING SOON.**
 
+### To send data:
+* Step 1: Copy Fight Data to clipboard
+  * ![Send data step 1](https://i.imgur.com/6q52w68.png)
+* Step 2: Feel free to send data to opponent via whichever messaging/file transfer platform you prefer.
+  * Discord message info: Unfortunately, the fight data will most likely be over 2,000 characters, so it can't directly be sent as text on Discord. However, Discord supports attachments, and pasting the data in Discord will instantly put it into a text file which can easily be downloaded and copied. This is the most convenient way. You should be safe from malicious files as long as you only open **text files** in **text editors**. If you're comfortable with that, then the following image is fine, just upload. If random text files scare you or your opponent, I would recommend using [pastebin](https://pastebin.com/).
+  * ![Send data step 2](https://i.imgur.com/a0RpMHz.png)
+
+### To setup a merge:
+* Step 1: Open the fight analysis panel
+  * If you want to merge one of your fights, you can right click the fight and copy the data that way.
+* Step 2: Fill in both fight data fields, and click the merge button.
+
+WIP.
+
 NOT YET RELEASED, coming soon:
 This panel is used to merge two opposing fighters' fight data in order to get more accurate stats about the fight, since some data is only available client-side. Both data entries should come from the same fight, but from two different clients. Fighter 2 is Fighter 1's opponent. Right click a fight in order to copy its data.
 
