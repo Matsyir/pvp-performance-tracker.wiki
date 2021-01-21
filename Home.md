@@ -102,12 +102,12 @@ This is very straightforward, it is actual damage dealt, looking at hitsplats. T
 ## Statistic #4: Magic Hits
 This tracks how many magic attacks you successfully hit, in other words, attacks where you _don't_ splash. It also tracks your magic accuracy every magic attack, and saves "deserved" number of successful magic hits. You can find the number of "deserved hits" on the tooltip (when hovering over the statistic). The stats are displayed as `successfulHitCount / totalMagicAtkCount (luck%)`. The luck percentage works as such:
 * 0%: expected luck/RNG
-* Above 0%: lucky (more successful hits than deserved)
-* Under 0%: unlucky (less successful hits than deserved)
+* Above 0%: lucky (more successful hits than deserved). 100% = hit 2x more than deserved.
+* Under 0%: unlucky (less successful hits than deserved). -100% = every attack splashed, didn't hit once.
 
 So for example, if you have 12/15 (33%) as this statistic, then you successfully hit 12 of 15 attacks, and you got more than you deserved meaning you were lucky. You deserved to hit 9 (this would be on the tooltip, or feel free to check the formula for it below).
 
-The percentage is calculated as: `(successfulHitCount / deservedHitCount) -1`. The -1 is only there for readability, without it, 100% would be the neutral/expected point, 100% would be lucky, etc. Personally I find 0% as the midpoint more intuitive.
+The percentage is calculated as: `(successfulHitCount / deservedHitCount) -1`. The -1 is only there for readability, without it, 100% would be the neutral/expected point, >100% would be lucky, etc. Personally I find 0% as the midpoint more intuitive.
 
 ## Statistic #5: Offensive Prayers
 This tracks how many offensive prayers you got successfully. Displayed similarly to successful off-pray attacks: successfulOffensivePrayerCount / totalAttackCount (success%). This data is only available for the client player, not opponents.
@@ -187,7 +187,7 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 - **1.3.3** _[2020/09/15]:_ New statistic: offensive prayer tracking (for the player only). Fixed a bug that triggered a modal on initial load/installation, and removed that modal entirely since even when working as expected it could have odd behavior during client load on Mac. Also added config sections to make the config more intuitive/less cluttered.
 - **1.3.4** _[2020/09/18]:_ Minor fix: There was a bug where if you or another player attacked _anything_ after interacting with each other (by following, trading, teleothering, etc), the plugin would assume you started fighting them and track your attacks as a fight against them. There was a check put in place to prevent this from happening.
 - **1.3.5** _[2021/01/13]:_ Added HP healed statistic, "config warning" to make sure users acknowledge that there is a config, and saved more data for an upcoming feature.
-- **1.3.6** _[2021/01/20]:_ Added fight analysis/merge, Fight Log Detail panel, option to copy fight as Discord msg, changed "Magic Hit Luck" formatting.
+- **1.4.0** _[2021/01/20]:_ Pretty big update, but not much for average users: added fight analysis/merge, Fight Log Detail panel, option to copy fight as Discord msg, changed "Magic Hit Luck" formatting.
 
 ------------------------------------------------------
 I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598` (don't add, just DM - if you need a common server to DM, join the official Runelite discord).
