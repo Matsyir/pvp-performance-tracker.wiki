@@ -128,6 +128,8 @@ When you click on a fight, it will open up a new window displaying a table of al
 
 If you click on any row within this table of attack logs, it will open up a new window with detailed information about each attack, including gear, prayers, detected animation/combat style, and stats (although, unless using the fight analysis, stats will always be the config's stats)
 
+![Fight Log Panel & Fight Log Detail Panel](https://i.imgur.com/OVX2ArX.png)
+
 ## Fight Analysis/Fight Merge
 This panel is used to merge two opposing fighters' fight data in order to get more accurate stats about the fight, since some data is only available client-side. Both data entries should come from the same fight, but from two different clients.
 
