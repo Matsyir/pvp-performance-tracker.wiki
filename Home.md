@@ -159,7 +159,7 @@ When using this, the following stats are applied to deserved damage & deserved m
 
 ## Known unsupported weapon animations
 Not because they can't work, simply because I don't have their AnimationIDs.
-- **Nightmare staves** and their specs: probably works for most spell casts, but not certainly. Specs I definitely don't have.
+- **Nightmare staves**: Only the Volatile Nightmare Staff is currently supported.
 - **Inquisitor's mace**: It probably re-uses simple animations that are supported, but I can't be sure.
 
 ## Troubleshooting
@@ -170,7 +170,7 @@ Not because they can't work, simply because I don't have their AnimationIDs.
 
 ## Data Import/Export
 If you're switching PCs or use multiple PCs and would like to include your fight history in both clients, you'll need to manually import it, since it is only saved on the initial PC. Here's how:
-1. On your initial PC where you have stats saved, right click the total stats panel, click "Export Fight History", and that will copy the data to your clipboard.
+1. On your initial PC where you have stats saved, right click the total stats panel, click "Copy Fight History", and that will copy the data to your clipboard.
 2. Paste the data into a text document and save that to the cloud where you can access it from your new PC, or transfer files however you prefer.
 3. On your new PC, right click the total stats panel and click "Import Fight History", paste the data, and press OK. The data should be imported from there and added to any existing stats.
 
@@ -181,7 +181,7 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 - **1.0** _[2020/03/25]:_ New statistic: Deserved damage, save fights across restarts, various optimizations
 - **1.1** _[2020/03/30]:_ Major fix: Deserved damage was making calculations with gear from 1 tick in the past, so it was invalid. Now fixed
 - **1.2** _[2020/04/19]:_ Significant fix: special attacks outside of LMS were not detected since we were only checking for LMS-specific ItemIDs
-- **1.3** _[2020/05/02]:_ Big content update: two new stats: damage dealt, magic hits 'luck', and the fight log which displays all attacks in a table. Config additions and various other minor improvements
+- **1.3** _[2020/05/02]:_ Two new stats: damage dealt, magic hits 'luck', and the fight log which displays all attacks in a table. Config additions and various other minor improvements
 - **1.3.1** _[2020/05/08]:_ Minor fix: for some users, the fight history data was corrupted and was unable to be loaded, causing the plugin to be unable to launch. This was changed so the data should automatically get reset if it fails to be loaded, allowing users to continue using the plugin
 - **1.3.2** _[2020/05/12]:_ Minor changes: Stopped using config storage to store fight history data and logs. This means the data won't automatically save across different PCs, but you can achieve that with the import/export functionality. It also means many more fights can be reliably saved, and the data should never get corrupted with normal use. Also added void, tome of fire, and smoke battlestaff buffs to deserved damage.
 - **1.3.3** _[2020/09/15]:_ New statistic: offensive prayer tracking (for the player only). Fixed a bug that triggered a modal on initial load/installation, and removed that modal entirely since even when working as expected it could have odd behavior during client load on Mac. Also added config sections to make the config more intuitive/less cluttered.
