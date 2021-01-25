@@ -101,13 +101,13 @@ This is very straightforward, it is actual damage dealt, looking at hitsplats. T
 
 ## Statistic #4: Magic Hits
 This tracks how many magic attacks you successfully hit, in other words, attacks where you _don't_ splash. It also tracks your magic accuracy every magic attack, and saves "deserved" number of successful magic hits. You can find the number of "deserved hits" on the tooltip (when hovering over the statistic). The stats are displayed as `successfulHitCount / totalMagicAtkCount (luck%)`. The luck percentage works as such:
-* 0%: expected luck/RNG
-* Above 0%: lucky (more successful hits than deserved). 100% = hit 2x more than deserved.
-* Under 0%: unlucky (less successful hits than deserved). -100% = every attack splashed, didn't hit once.
+* 100%: expected luck/RNG
+* Above 100%: lucky (more successful hits than deserved). 200% = hit 2x more than deserved.
+* Under 100%: unlucky (less successful hits than deserved). 0% = every attack splashed, didn't hit once.
 
 So for example, if you have 12/15 (33%) as this statistic, then you successfully hit 12 of 15 attacks, and you got more than you deserved meaning you were lucky. You deserved to hit 9 (this would be on the tooltip, or feel free to check the formula for it below).
 
-The percentage is calculated as: `(successfulHitCount / deservedHitCount) -1`. The -1 is only there for readability, without it, 100% would be the neutral/expected point, >100% would be lucky, etc. Personally I find 0% as the midpoint more intuitive.
+The percentage is calculated as: `(successfulHitCount / deservedHitCount)`.
 
 ## Statistic #5: Offensive Prayers
 This tracks how many offensive prayers you got successfully. Displayed similarly to successful off-pray attacks: successfulOffensivePrayerCount / totalAttackCount (success%). This data is only available for the client player, not opponents.
@@ -131,6 +131,8 @@ If you click on any row within this table of attack logs, it will open up a new 
 ![Fight Log Panel & Fight Log Detail Panel](https://i.imgur.com/OVX2ArX.png)
 
 ## Fight Analysis/Fight Merge
+**Warning: This often has invalid results at the moment, use at your own risk. If the total number of attacks in the merged fight is equal to the total number of attacks in the initial fight, it should be okay.**
+
 This panel is used to merge two opposing fighters' fight data in order to get more accurate stats about the fight, since some data is only available client-side. Both data entries should come from the same fight, but from two different clients.
 
 ### To copy/send data:
