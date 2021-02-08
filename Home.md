@@ -109,6 +109,8 @@ So for example, if you have 12/15 (133%) as this statistic, then you successfull
 
 The percentage is calculated as: `(successfulHitCount / deservedHitCount)`. Or the deservedHitCount can be derived from `(successfulHitCount / luckPercentage)`.
 
+Bare in mind that the accuracy is calculated the same way as in the Deserved Damage statistic, this means it also suffers from the same imperfections. Namely, Augury is always assumed to be enabled while casting, and never used while getting hit. This can make your magic hit stats appear overwhelmingly unlucky, if your opponent often uses Augury defensively, or if you don't consistently use it while casting. This can be fixed by using the Fight Analysis/Merge.
+
 ## Statistic #5: Offensive Prayers
 This tracks how many offensive prayers you got successfully. Displayed similarly to successful off-pray attacks: successfulOffensivePrayerCount / totalAttackCount (success%). This data is only available for the client player, not opponents.
 
