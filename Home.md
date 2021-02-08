@@ -100,14 +100,14 @@ Based on animations, which are re-used for many spells, so can't be fully accura
 This is very straightforward, it is actual damage dealt, looking at hitsplats. This should be completely reliable, even if the attack animation is unknown. The only thing that would cause this to fail is if the player runs far enough so that they aren't rendered at all while they get hit. It is displayed with the difference compared to the opponent, similarly to deserved damage.
 
 ## Statistic #4: Magic Hits
-This tracks how many magic attacks you successfully hit, in other words, attacks where you _don't_ splash. It also tracks your magic accuracy every magic attack, and saves "deserved" number of successful magic hits. You can find the number of "deserved hits" on the tooltip (when hovering over the statistic). The stats are displayed as `successfulHitCount / totalMagicAtkCount (luck%)`. The luck percentage works as such:
+This tracks how many magic attacks you successfully hit, in other words, attacks where you _don't_ splash. It also tracks your magic accuracy every magic attack, and saves "deserved" number of successful magic hits. The "deserved magic hits" number is effectively a cumulative total of your accuracy(0-1) every time you use magic. The stats are displayed as `successfulHitCount / totalMagicAtkCount (luck%)`. You can find the number of "deserved hits" on the tooltip (when hovering over the statistic). The luck percentage works as such:
 * 100%: expected luck/RNG
 * Above 100%: lucky (more successful hits than deserved). 200% = hit 2x more than deserved.
 * Under 100%: unlucky (less successful hits than deserved). 0% = every attack splashed, didn't hit once.
 
-So for example, if you have 12/15 (33%) as this statistic, then you successfully hit 12 of 15 attacks, and you got more than you deserved meaning you were lucky. You deserved to hit 9 (this would be on the tooltip, or feel free to check the formula for it below).
+So for example, if you have 12/15 (133%) as this statistic, then you successfully hit 12 of 15 attacks, and you got more than you deserved meaning you were lucky. You deserved to hit 9 (this would be on the tooltip, or feel free to check the formula for it below).
 
-The percentage is calculated as: `(successfulHitCount / deservedHitCount)`.
+The percentage is calculated as: `(successfulHitCount / deservedHitCount)`. Or the deservedHitCount can be derived from `(successfulHitCount / luckPercentage)`.
 
 ## Statistic #5: Offensive Prayers
 This tracks how many offensive prayers you got successfully. Displayed similarly to successful off-pray attacks: successfulOffensivePrayerCount / totalAttackCount (success%). This data is only available for the client player, not opponents.
