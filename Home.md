@@ -133,7 +133,7 @@ If you click on any row within this table of attack logs, it will open up a new 
 ![Fight Log Panel & Fight Log Detail Panel](https://i.imgur.com/OVX2ArX.png)
 
 ## Fight Analysis/Fight Merge
-**Warning: This often has invalid results at the moment, use at your own risk. If the total number of attacks in the merged fight is equal to the total number of attacks in the initial fight, it should be okay.**
+**This occasionally has invalid results, be wary of the results. If the total number of attacks in the merged fight is equal to the total number of attacks in the initial fight, it should be good.**
 
 This panel is used to merge two opposing fighters' fight data in order to get more accurate stats about the fight, since some data is only available client-side. Both data entries should come from the same fight, but from two different clients.
 
@@ -197,6 +197,7 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 - **1.3.5** _[2021/01/13]:_ Added HP healed statistic, "config warning" to make sure users acknowledge that there is a config, and saved more data for an upcoming feature.
 - **1.4.0** _[2021/01/20]:_ Pretty big update, but not much for average users: added fight analysis/merge, Fight Log Detail panel, option to copy fight as Discord msg, changed "Magic Hit Luck" formatting.
 - **1.4.1** _[2021/01/25]:_ Minor updates regarding the previous update, mostly UI improvements. Re-formatted "Magic Hit Luck" formatting, so 100% is the expected/neutral luck, rather than 0%. Fights started in LMS will always use LMS levels/ring/bolts regardless of config, so you may freely set your config without taking LMS into consideration, and when going back to LMS it will use the proper config.
+- **1.4.2** _[2021/02/01]:_ Added ability to drag & drop files into the fight data input (for fight analysis), rather than having to copy-paste. Fixed visual bug with fight merge Fight Log order, fixed/updated TotalStatsPanel.
 
 ------------------------------------------------------
 I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598` (don't add, just DM - if you need a common server to DM, join the official Runelite discord).
