@@ -147,7 +147,7 @@ This panel is used to merge two opposing fighters' fight data in order to get mo
 ### To setup a merge:
 * Step 1: Open the fight analysis panel
   * If you want to merge one of your fights, you can right click the fight and open the Fight Analysis panel with your data already filled in. If you didn't participate in the fight, you can find the same right click option on the "Total Stats Panel" at the top. You won't get right click options if your mouse is hovering over the text/stats, you need to be on empty space in between.
-  * ![Merge setup step 1](https://i.imgur.com/43rPOhQ.png)
+  * ![Merge setup step 1](https://i.imgur.com/NPRqMRg.png)
 * Step 2: Fill in both fight data fields, and click the merge button.
 
 Voila! The fights should be merged if the data was valid and came from the same fight, from two clients as expected.
