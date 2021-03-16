@@ -138,8 +138,8 @@ If you click on any row within this table of attack logs, it will open up a new 
 This panel is used to merge two opposing fighters' fight data in order to get more accurate stats about the fight, since some data is only available client-side. Both data entries should come from the same fight, but from two different clients.
 
 ### To copy/send data:
-* Step 1: Copy Fight Data to clipboard (right click option)
-  * ![Send data step 1](https://i.imgur.com/6q52w68.png)
+* Step 1: Select the right click option "Copy Fight Data (advanced)". This will copy the data to your clipboard. Note that for the right click options to appear, you must right click an area without text.
+  * ![Send data step 1](https://i.imgur.com/43rPOhQ.png)
 * Step 2: Send data to opponent via whichever messaging/file transfer platform you prefer.
   * Discord message info: Unfortunately, the fight data will most likely be over 2,000 characters, so it can't directly be sent as text on Discord. However, Discord supports attachments, and pasting the data in Discord will instantly put it into a text file which can easily be downloaded and copied. This is the most convenient way. You should be safe from malicious files as long as you only open **text files** in **text editors**. If you're comfortable with that, then the following image is fine, just upload. If random text files scare you or your opponent, I would recommend using [pastebin](https://pastebin.com/).
   * ![Send data step 2](https://i.imgur.com/a0RpMHz.png)
@@ -147,7 +147,7 @@ This panel is used to merge two opposing fighters' fight data in order to get mo
 ### To setup a merge:
 * Step 1: Open the fight analysis panel
   * If you want to merge one of your fights, you can right click the fight and open the Fight Analysis panel with your data already filled in. If you didn't participate in the fight, you can find the same right click option on the "Total Stats Panel" at the top. You won't get right click options if your mouse is hovering over the text/stats, you need to be on empty space in between.
-  * ![Merge setup step 1](https://i.imgur.com/4lqraMy.png)
+  * ![Merge setup step 1](https://i.imgur.com/43rPOhQ.png)
 * Step 2: Fill in both fight data fields, and click the merge button.
 
 Voila! The fights should be merged if the data was valid and came from the same fight, from two clients as expected.
