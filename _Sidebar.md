@@ -1,4 +1,4 @@
-* [Home](https://github.com/Matsyir/pvp-performance-tracker/wiki#)
+* [PvP Performance Tracker Wiki](https://github.com/Matsyir/pvp-performance-tracker/wiki#)
   * [Stat #1: Off-pray hits](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-1-off-pray-hits)
   * [Stat #2: Deserved damage](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-2-deserved-damage)
     * [Supported Weapons](https://github.com/Matsyir/pvp-performance-tracker/wiki#supported-weapons-deserved-damage)
