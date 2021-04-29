@@ -1,5 +1,3 @@
-# PvP Performance Tracker
-
 Tracks PvP performance by keeping track of various stats. Only useful for 1v1 PvP fights that involve overhead prayers and/or gear switching, Last Man Standing being the perfect example. Multi will cause problems. Potentially inaccurate outside of LMS. 
 
 **1.** Tracks if you successfully hit your opponent off-pray or not. For example, if your opponent is using protect from melee, you must hit him with magic or ranged for a successful off-pray hit.
@@ -198,6 +196,7 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 - **1.4.0** _[2021/01/20]:_ Pretty big update, but not much for average users: added fight analysis/merge, Fight Log Detail panel, option to copy fight as Discord msg, changed "Magic Hit Luck" formatting.
 - **1.4.1** _[2021/01/25]:_ Minor updates regarding the previous update, mostly UI improvements. Re-formatted "Magic Hit Luck" formatting, so 100% is the expected/neutral luck, rather than 0%. Fights started in LMS will always use LMS levels/ring/bolts regardless of config, so you may freely set your config without taking LMS into consideration, and when going back to LMS it will use the proper config.
 - **1.4.2** _[2021/02/01]:_ Added ability to drag & drop files into the fight data input (for fight analysis), rather than having to copy-paste. Fixed visual bug with fight merge Fight Log order, fixed/updated TotalStatsPanel.
+- **1.4.3** _[2021/03/18]:_ Minor fixes: fixed a UI issue where text on the TotalStatsPanel would overlap and make no sense, also clarified the "config warning" label.
 
 ------------------------------------------------------
 I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598` (don't add, just DM - if you need a common server to DM, join the official Runelite discord).
