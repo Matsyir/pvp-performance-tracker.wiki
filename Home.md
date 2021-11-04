@@ -188,8 +188,8 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 
 ## Version History
 Dates are in yyyy/mm/dd
-- **1.5.0** _[2021/11/04-unreleased]:_ Added client-side ghost barrage detection, improved TotalStatsPanel, and various other UI/tooltip improvements. Fixed new fights being shown in the fight history panel if they didn't respect the name filter.
-- **1.4.8** _[2021/??/??]:_ Added name filtering
+- **1.5.0** _[2021/11/04 (unreleased)]:_ Added client-side ghost barrage detection, improved TotalStatsPanel, and various other UI/tooltip improvements. Fixed new fights being shown in the fight history panel if they didn't respect the name filter.
+- **1.4.8** _[2021/09/22]:_ Added name filtering on the fight history panel, to only show fights with certain usernames.
 - **1.4.7** _[2021/08/08]:_ Fix dlong special attack animation detection, for the dlong=vls feature added in 1.4.6. It wasn't flagged as a spec, so VLS spec never happened either.
 - **1.4.6** _[2021/08/06]:_ Fix crystal armor max hit boost (was improperly calculated/applied in the wrong place). Track Dragon Longsword as Vesta's Longsword for DMM practice purposes (and no one really uses dlong anyways, but it can be toggled off). Also fixed void, noticed an issue with it while fixing crystal armor - it wasn't detecting the itemIDs properly so the dps calc never knew you had void on.
 - **1.4.5** _[2021/07/18]:_ Significant fixes: fix bolt detection outside of LMS - crossbows better than RCB have been mistakenly using regular diamond bolts (e) outside of LMS since the 1.4.1 update, regardless of config. Fix tome of fire detection/max hit buff for Fire spells. Added the Varrock LMS map to LMS detection.
