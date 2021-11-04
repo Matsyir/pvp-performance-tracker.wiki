@@ -14,18 +14,20 @@ Tracks PvP performance by keeping track of various stats. Only useful for 1v1 Pv
 
 **6.** Tracks HP healed during a fight. This includes all health restored: base regen, blood barrage, food, etc.. This data is only available for the client player, so opponents have no data.
 
+**7.** Tracks ghost barrages and their deserved damage during a fight. This data is only available for the client player, so opponents have no data.
+
 More in-depth details on all of these stats below. If you are using the plugin outside LMS, be sure to check the configuration and set the stats, ring, and crossbow ammo according to what's more likely going to be used.
 
-Massive thanks to [Mazhar, @maz_rs on twitter](https://twitter.com/maz_rs), [@voiderman1337](https://github.com/voiderman1337) on github for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - deserved damage was mostly done by him, and that is definitely the most informative statistic of the plugin.
+Massive thanks to [Mazhar, @maz_rs on twitter](https://twitter.com/maz_rs) for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - deserved damage was mostly done by him, and that is definitely the most informative/valuable statistic of the plugin.
 
 ### This plugin is created for the official RuneLite client only, so please refrain from contacting me for issues unrelated to RuneLite.
 
 If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598` (don't add, just DM).
 
 ------------------------------------------------------
-UI Overview (slightly outdated, from 1.3.2):
+UI Overview (from 1.5.0):
 
-![Plugin Overview Image](https://i.imgur.com/CRYaV6V.png)
+![Plugin Overview Image](https://i.imgur.com/LkQGda3.png)
 
 [Gif of LMS gameplay (outdated)](https://gfycat.com/LittleCompleteGannet)
 
@@ -185,24 +187,27 @@ If you're switching PCs or use multiple PCs and would like to include your fight
 The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker/FightHistoryData.json` - you may also replace this file entirely, this would be easy if you use FTP on your network.
 
 ## Version History
-- **1.0-SNAPSHOT** _[2020/03/13]:_ Basic initial release: Off-pray stats only - with overlay & panel
-- **1.0** _[2020/03/25]:_ New statistic: Deserved damage, save fights across restarts, various optimizations
-- **1.1** _[2020/03/30]:_ Major fix: Deserved damage was making calculations with gear from 1 tick in the past, so it was invalid. Now fixed
-- **1.2** _[2020/04/19]:_ Significant fix: special attacks outside of LMS were not detected since we were only checking for LMS-specific ItemIDs
-- **1.3** _[2020/05/02]:_ Two new stats: damage dealt, magic hits 'luck', and the fight log which displays all attacks in a table. Config additions and various other minor improvements
-- **1.3.1** _[2020/05/08]:_ Minor fix: for some users, the fight history data was corrupted and was unable to be loaded, causing the plugin to be unable to launch. This was changed so the data should automatically get reset if it fails to be loaded, allowing users to continue using the plugin
-- **1.3.2** _[2020/05/12]:_ Minor changes: Stopped using config storage to store fight history data and logs. This means the data won't automatically save across different PCs, but you can achieve that with the import/export functionality. It also means many more fights can be reliably saved, and the data should never get corrupted with normal use. Also added void, tome of fire, and smoke battlestaff buffs to deserved damage.
-- **1.3.3** _[2020/09/15]:_ New statistic: offensive prayer tracking (for the player only). Fixed a bug that triggered a modal on initial load/installation, and removed that modal entirely since even when working as expected it could have odd behavior during client load on Mac. Also added config sections to make the config more intuitive/less cluttered.
-- **1.3.4** _[2020/09/18]:_ Minor fix: There was a bug where if you or another player attacked _anything_ after interacting with each other (by following, trading, teleothering, etc), the plugin would assume you started fighting them and track your attacks as a fight against them. There was a check put in place to prevent this from happening.
-- **1.3.5** _[2021/01/13]:_ Added HP healed statistic, "config warning" to make sure users acknowledge that there is a config, and saved more data for an upcoming feature.
-- **1.4.0** _[2021/01/20]:_ Pretty big update, but not much for average users: added fight analysis/merge, Fight Log Detail panel, option to copy fight as Discord msg, changed "Magic Hit Luck" formatting.
-- **1.4.1** _[2021/01/25]:_ Minor updates regarding the previous update, mostly UI improvements. Re-formatted "Magic Hit Luck" formatting, so 100% is the expected/neutral luck, rather than 0%. Fights started in LMS will always use LMS levels/ring/bolts regardless of config, so you may freely set your config without taking LMS into consideration, and when going back to LMS it will use the proper config.
-- **1.4.2** _[2021/02/01]:_ Added ability to drag & drop files into the fight data input (for fight analysis), rather than having to copy-paste. Fixed visual bug with fight merge Fight Log order, fixed/updated TotalStatsPanel.
-- **1.4.3** _[2021/03/18]:_ Minor fixes: fixed a UI issue where text on the TotalStatsPanel would overlap and make no sense, also clarified the "config warning" label.
-- **1.4.4** _[2021/07/10]:_ Minor fixes/additions: Added new "Max Rendered Fights" option to limit amount of shown fights in the Fight History panel, so that you can save more fights for Total Stats without the lag that comes with it. Also added support for crystal armor buffs on new fae bow & cbow.
-- **1.4.5** _[2021/07/18]:_ Significant fixes: fix bolt detection outside of LMS - crossbows better than RCB have been mistakenly using regular diamond bolts (e) outside of LMS since the 1.4.1 update, regardless of config. Fix tome of fire detection/max hit buff for Fire spells. Added the Varrock LMS map to LMS detection.
-- **1.4.6** _[2021/08/06]:_ Fix crystal armor max hit boost (was improperly calculated/applied in the wrong place). Track Dragon Longsword as Vesta's Longsword for DMM practice purposes (and no one really uses dlong anyways, but it can be toggled off). Also fixed void, noticed an issue with it while fixing crystal armor - it wasn't detecting the itemIDs properly so the dps calc never knew you had void on.
+Dates are in yyyy/mm/dd
+- **1.5.0** _[2021/11/04-unreleased]:_ Added client-side ghost barrage detection, improved TotalStatsPanel, and various other UI/tooltip improvements. Fixed new fights being shown in the fight history panel if they didn't respect the name filter.
+- **1.4.8** _[2021/??/??]:_ Added name filtering
 - **1.4.7** _[2021/08/08]:_ Fix dlong special attack animation detection, for the dlong=vls feature added in 1.4.6. It wasn't flagged as a spec, so VLS spec never happened either.
+- **1.4.6** _[2021/08/06]:_ Fix crystal armor max hit boost (was improperly calculated/applied in the wrong place). Track Dragon Longsword as Vesta's Longsword for DMM practice purposes (and no one really uses dlong anyways, but it can be toggled off). Also fixed void, noticed an issue with it while fixing crystal armor - it wasn't detecting the itemIDs properly so the dps calc never knew you had void on.
+- **1.4.5** _[2021/07/18]:_ Significant fixes: fix bolt detection outside of LMS - crossbows better than RCB have been mistakenly using regular diamond bolts (e) outside of LMS since the 1.4.1 update, regardless of config. Fix tome of fire detection/max hit buff for Fire spells. Added the Varrock LMS map to LMS detection.
+- **1.4.4** _[2021/07/10]:_ Minor fixes/additions: Added new "Max Rendered Fights" option to limit amount of shown fights in the Fight History panel, so that you can save more fights for Total Stats without the lag that comes with it. Also added support for crystal armor buffs on new fae bow & cbow.
+- **1.4.3** _[2021/03/18]:_ Minor fixes: fixed a UI issue where text on the TotalStatsPanel would overlap and make no sense, also clarified the "config warning" label.
+- **1.4.2** _[2021/02/01]:_ Added ability to drag & drop files into the fight data input (for fight analysis), rather than having to copy-paste. Fixed visual bug with fight merge Fight Log order, fixed/updated TotalStatsPanel.
+- **1.4.1** _[2021/01/25]:_ Minor updates regarding the previous update, mostly UI improvements. Re-formatted "Magic Hit Luck" formatting, so 100% is the expected/neutral luck, rather than 0%. Fights started in LMS will always use LMS levels/ring/bolts regardless of config, so you may freely set your config without taking LMS into consideration, and when going back to LMS it will use the proper config.
+- **1.4.0** _[2021/01/20]:_ Pretty big update, but not much for average users: added fight analysis/merge, Fight Log Detail panel, option to copy fight as Discord msg, changed "Magic Hit Luck" formatting.
+- **1.3.5** _[2021/01/13]:_ Added HP healed statistic, "config warning" to make sure users acknowledge that there is a config, and saved more data for an upcoming feature.
+- **1.3.4** _[2020/09/18]:_ Minor fix: There was a bug where if you or another player attacked _anything_ after interacting with each other (by following, trading, teleothering, etc), the plugin would assume you started fighting them and track your attacks as a fight against them. There was a check put in place to prevent this from happening.
+- **1.3.3** _[2020/09/15]:_ New statistic: offensive prayer tracking (for the player only). Fixed a bug that triggered a modal on initial load/installation, and removed that modal entirely since even when working as expected it could have odd behavior during client load on Mac. Also added config sections to make the config more intuitive/less cluttered.
+- **1.3.2** _[2020/05/12]:_ Minor changes: Stopped using config storage to store fight history data and logs. This means the data won't automatically save across different PCs, but you can achieve that with the import/export functionality. It also means many more fights can be reliably saved, and the data should never get corrupted with normal use. Also added void, tome of fire, and smoke battlestaff buffs to deserved damage.
+- **1.3.1** _[2020/05/08]:_ Minor fix: for some users, the fight history data was corrupted and was unable to be loaded, causing the plugin to be unable to launch. This was changed so the data should automatically get reset if it fails to be loaded, allowing users to continue using the plugin.
+- **1.3** _[2020/05/02]:_ Two new stats: damage dealt, magic hits 'luck', and the fight log which displays all attacks in a table. Config additions and various other minor improvements
+- **1.2** _[2020/04/19]:_ Significant fix: special attacks outside of LMS were not detected since we were only checking for LMS-specific ItemIDs
+- **1.1** _[2020/03/30]:_ Major fix: Deserved damage was making calculations with gear from 1 tick in the past, so it was invalid. Now fixed
+- **1.0** _[2020/03/25]:_ New statistic: Deserved damage, save fights across restarts, various optimizations
+- **1.0-SNAPSHOT** _[2020/03/13]:_ Basic initial release: Off-pray stats only - with overlay & panel
 
 ------------------------------------------------------
 I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598` (don't add, just DM - if you need a common server to DM, join the official Runelite discord).
