@@ -51,7 +51,7 @@ Currently, it does not check for offensive prayers. It assumes that you always u
 
 This also is not 100% reliable, but it too should work in the vast majority of cases. This component is able to retrieve item stats dynamically, from cached wiki data, for the vast majority of relevant items. Some very obscure items won't have stats. One problem is bolts/ammo, we can't detect which are used, so there are configs to choose which ones are used for the estimations. Another is rings, we can't detect that either. Base spell damage also needs to be hardcoded based on animation, which is not completely possible since animations are shared between different spells. However, all other melee gear stats or general range/mage gear stats can be automatically retrieved and used for damage calculations.
 
-The damage calculations were taken from both the wiki, and a remake of Bitterkoekje's old combat formulas thread, QFC: `317-318-461-66138854`. The damage calculations can be found all across [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/controllers/PvpDamageCalc.java). Range Ammo Data is in [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/models/RangeAmmoData.java). 
+The damage calculations were taken from the wiki, Bitterkoekje's dps spreadsheet and a remake of Bitterkoekje's old combat formulas thread, QFC: `317-318-461-66138854`. The damage calculations can be found all across [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/controllers/PvpDamageCalc.java). Range Ammo Data is in [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/models/RangeAmmoData.java). 
 
 **Stats are currently fixed for both the player and opponent**, they can be changed from the config, but the default is potted LMS stats: 118 Attack/Strength, 75 Defence, 112 Range, 99 Magic
 ### Supported Weapons (Deserved Damage)
@@ -127,6 +127,9 @@ The following offensive prayers are tracked:
 ## Statistic #6: HP Healed
 This is also straightforward to use, this feature tracks all increases in the main player's HP level during a fight and saves the total health restored during a fight, including regen from all sources.
 
+## Statistic #7: Ghost Barrages
+Tracks ghost barrages and their deserved damage during a fight. This data is only available for the client player, so opponents have no data. A ghost barrage is when a player casts barrage without any animation, so it's an invisible barrage. They happen under specific pid-related conditions, so they're especially a problem in duel arena where pid doesn't change. This statistic is likely not very relevant, unless you participate in high-level fights at duel arena. This statistic assumes any magic xp without a magic attack animation to go with it is a barrage, so it isn't accurate if you aren't actually using barrage.
+
 ## Fight Log
 When you click on a fight, it will open up a new window displaying a table of all attacks dealt during the fight for both players, including as many details as possible like attack style, minimum/maximum hit, accuracy, average hit, was it a special attack, was it off-pray, etc. This should be relatively straightforward to use if you want to.
 
@@ -188,7 +191,7 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 
 ## Version History
 Dates are in yyyy/mm/dd
-- **1.5.0** _[2021/11/04 (unreleased)]:_ Added client-side ghost barrage detection, improved TotalStatsPanel, and various other UI/tooltip improvements. Fixed new fights being shown in the fight history panel if they didn't respect the name filter.
+- **1.5.0** _[2021/11/08]:_ Added client-side ghost barrage detection, improved TotalStatsPanel, and various other UI/tooltip improvements. Fixed new fights being shown in the fight history panel if they didn't respect the name filter.
 - **1.4.8** _[2021/09/22]:_ Added name filtering on the fight history panel, to only show fights with certain usernames.
 - **1.4.7** _[2021/08/08]:_ Fix dlong special attack animation detection, for the dlong=vls feature added in 1.4.6. It wasn't flagged as a spec, so VLS spec never happened either.
 - **1.4.6** _[2021/08/06]:_ Fix crystal armor max hit boost (was improperly calculated/applied in the wrong place). Track Dragon Longsword as Vesta's Longsword for DMM practice purposes (and no one really uses dlong anyways, but it can be toggled off). Also fixed void, noticed an issue with it while fixing crystal armor - it wasn't detecting the itemIDs properly so the dps calc never knew you had void on.
