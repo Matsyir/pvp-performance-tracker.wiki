@@ -6,6 +6,7 @@
   * [Stat #4: Magic Hits](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-4-magic-hits)
   * [Stat #5: Offensive Prayers](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-5-offensive-prayers)
   * [Stat #6: HP Healed](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-6-hp-healed)
+  * [Stat #7: Ghost Barrages](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-7-ghost-barrages)
   * [Fight Log](https://github.com/Matsyir/pvp-performance-tracker/wiki#fight-log)
   * [Fight Analysis/Merge](https://github.com/Matsyir/pvp-performance-tracker/wiki#fight-analysisfight-merge)
   * [Known Issues](https://github.com/Matsyir/pvp-performance-tracker/wiki#known-issues)
