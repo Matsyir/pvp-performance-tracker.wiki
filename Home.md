@@ -191,6 +191,7 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 
 ## Version History
 Dates are in yyyy/mm/dd
+- **1.5.1** _[2022/01/06]:_ Minor fixes: Fixed a visual bug related to how AGS specs' max hits were stored, include LMS lobby in "restrict to LMS" setting
 - **1.5.0** _[2021/11/08]:_ Added client-side ghost barrage detection, improved TotalStatsPanel, and various other UI/tooltip improvements. Fixed new fights being shown in the fight history panel if they didn't respect the name filter.
 - **1.4.8** _[2021/09/22]:_ Added name filtering on the fight history panel, to only show fights with certain usernames.
 - **1.4.7** _[2021/08/08]:_ Fix dlong special attack animation detection, for the dlong=vls feature added in 1.4.6. It wasn't flagged as a spec, so VLS spec never happened either.
