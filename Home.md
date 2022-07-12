@@ -217,4 +217,6 @@ Dates are in yyyy/mm/dd
 - **1.0-SNAPSHOT** _[2020/03/13]:_ Basic initial release: Off-pray stats only - with overlay & panel
 
 ------------------------------------------------------
-I would love to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598` (don't add, just DM - if you need a common server to DM, join the official Runelite discord).
+I am happy to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `Matsyir#2598` (don't add, just DM - if you need a common server to DM, join the official Runelite discord).
+
+Note that I'm not super active on RS lately myself, so this project is not among my highest priorities - but I'm happy to keep supporting it, especially for significant issues that may affect most average users with average gear setups in places like LMS.
