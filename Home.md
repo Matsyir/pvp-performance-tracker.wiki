@@ -1,6 +1,6 @@
 # PvP Performance Tracker Wiki
 
-Tracks PvP performance by keeping track of various stats. Only useful for 1v1 PvP fights that involve overhead prayers and/or gear switching, Last Man Standing being the perfect example. Multi will cause problems. Potentially inaccurate outside of LMS. 
+Tracks PvP performance by keeping track of various stats. Only useful for 1v1 PvP fights that involve overhead prayers and/or gear switching, Last Man Standing being the perfect example. Multi will cause problems. Potentially inaccurate outside of LMS (but generally fine, unless you're using a very uncommon setup).
 
 **1.** Tracks if you successfully hit your opponent off-pray or not. For example, if your opponent is using protect from melee, you must hit him with magic or ranged for a successful off-pray hit.
 
@@ -28,13 +28,6 @@ If you have any problems or questions that don't warrant a whole issue, feel fre
 UI Overview (from 1.5.0):
 
 ![Plugin Overview Image](https://i.imgur.com/LkQGda3.png)
-
-[Gif of LMS gameplay (outdated)](https://gfycat.com/LittleCompleteGannet)
-
-Here's a full 10 min match if you want to see more (outdated): https://youtu.be/Qthc9ctj2GA
-
-## General notes
-A component I'm not 100% confident of, although it works very well from the testing I've done so far: target selection. It all comes from the `onInteractingChanged` event, which can have some odd behaviour sometimes since following or trading will also trigger this event. Attacking someone already in combat will also trigger this event. I put a few different checks to validate and ignore this event depending on the state, but I'm sure are other ways it can be improved I didn't think about.
 
 ## Statistic #1: Off-pray hits
 The stats are displayed as such: "successful off-pray hits / total attacks (success %)". See the gif/video or panel for example. The success percentage will be green if it is the highest one. These stats are displayed on the overlay, and on the panel as the second line. The success percentage is not a guaranteed way of determining if a player performed the best. It is a good general idea, but it is merely saying who hit off-pray more often than on-pray. You need to take into account weapons' attack speeds, total number of attacks, and armor used while attacking to get the full picture, but nonetheless this is a helpful metric to have. Combined with the deserved damage, we can pretty much figure out who performed better.
