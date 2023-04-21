@@ -55,6 +55,9 @@ All weapon & gear stats are loaded dynamically. The exceptions to this are stats
 - Armadyl Godsword
 - Vesta's Longsword
 - Statius' Warhammer
+- Voidwaker
+- Osmuten's Fang
+- Dragon Warhammer (only the damage boost, not the def reduction)
 
 #### Range: - Supported weapons/specs/ammo:
 Ammo is either specified in config, or assumed. LMS uses regular diamond bolts (e) even for ACB so that is default. Bolt specs assume no diary completion. Antifire potions & anti-dragon shields are never taken into account for dragonfire bolts, if chosen.
@@ -184,7 +187,7 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 
 ## Version History
 Dates are in yyyy/mm/dd
-- **1.5.7** _[2023/04/21]:_ Decently major fixes: Voidwaker spec support, Support opal dragon bolts(e) in LMS for stronger cbows. Inquisitor's mace tracking (coded awhile ago but never updated).
+- **1.5.7** _[2023/04/21]:_ Decently major fixes: Voidwaker spec support, DWH spec support (damage boost only, not def reduction) Support opal dragon bolts(e) in LMS for stronger cbows. Inquisitor's mace tracking (coded awhile ago but never updated).
 - **1.5.6** _[2022/09/18]:_ Decently major fixes: Osmuten's fang support (attacks & spec, thanks to Mazhar for this), adjusted opal & diamond bolts (e) accuracy increases since they were using PvM values, support newly added LMS items, detect LMS stats based on build type. Data format changed and was updated/migrated.
 - **1.5.5** _[2022/08/03]:_ Minor fix: RuneLite update broke the plugin, updated HitsplatType to HitsplatID. No actual changes. Thanks to Mazhar for this PR.
 - **1.5.4** _[2022/04/27]:_ Minor fixes: Actually Fix Zaryte Crossbow this time, it had no bolts assigned to it so while the animation was detected from 1.5.3, it was being used with 0 range strength. (really gotta test these lol, but I don't own a ZCB). Thanks to Mazhar for this PR.
