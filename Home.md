@@ -63,12 +63,12 @@ All weapon & gear stats are loaded dynamically. The exceptions to this are stats
 Ammo is either specified in config, or assumed. LMS uses regular diamond bolts (e) or opal dragon bolts (e) depending on weapon used. Bolt specs assume no diary completion. Antifire potions & anti-dragon shields are never taken into account for dragonfire bolts, if chosen.
 - Rune Crossbow [config ammo]
 - Dragon Crossbow [config ammo]
-- Armadyl Crossbow (w/ spec) [config ammo]
+- Armadyl Crossbow **(w/ spec)** [config ammo]
 - Dragon Hunter Crossbow [config ammo]
 - Blowpipe [config ammo]
 - Light Ballista [Dragon Javelins assumed]
-- Heavy Ballista (w/ spec) [Dragon Javelins assumed]
-- Dark Bow (w/ spec) [Dragon Arrows assumed]
+- Heavy Ballista **(w/ spec)** [Dragon Javelins assumed]
+- Dark Bow **(w/ spec)** [Dragon Arrows assumed]
 - Magic Shortbow [Amethyst Arrows assumed]
 - Magic Shortbow (i) [Amethyst Arrows assumed]
 - Craw's Bow [Ammo bonus built into weapon - fixed ammo stats]
@@ -95,7 +95,7 @@ Based on animations, which are re-used for many spells, so can't be fully accura
 - Fire Surge/Wave/Blast (Any elemental variant will use fire, and fire strike will be treated as fire blast since they use the same animation)
 
 ## Statistic #3: Damage Dealt
-This is very straightforward, it is actual damage dealt, looking at hitsplats. This should be completely reliable, even if the attack animation is unknown. The only thing that would cause this to fail is if the player runs far enough so that they aren't rendered at all while they get hit. It is displayed with the difference compared to the opponent, similarly to deserved damage.
+This is very straightforward, it is actual damage dealt, looking at hitsplats. This should be completely reliable, even if the attack animation is unknown. The only thing that would cause this to fail is if the player runs far enough so that they aren't rendered at all while they get hit (and you never see the hitsplat). It is displayed with the difference compared to the opponent, similarly to deserved damage.
 
 ## Statistic #4: Magic Hits
 This tracks how many magic attacks you successfully hit, in other words, attacks where you _don't_ splash. It also tracks your magic accuracy every magic attack, and saves "deserved" number of successful magic hits. The "deserved magic hits" number is effectively a cumulative total of your accuracy(0-1) every time you use magic. The stats are displayed as `successfulHitCount / totalMagicAtkCount (luck%)`. You can find the number of "deserved hits" on the tooltip (when hovering over the statistic). The luck percentage works as such:
