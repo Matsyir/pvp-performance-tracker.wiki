@@ -170,7 +170,6 @@ When using this, the following stats are applied to deserved damage & deserved m
 ## Known unsupported weapon animations
 Not because they can't work, simply because I don't have their AnimationIDs.
 - **Nightmare staves**: Only the Volatile Nightmare Staff is currently supported.
-- **Inquisitor's mace**: It probably re-uses simple animations that are supported, but I can't be sure.
 
 ## Troubleshooting
 - If the plugin isn't working and fails to launch or create the panel, go to the config, hit "Reset", and then turn the plugin off and on again. This should resolve any data-related problems.
