@@ -185,7 +185,7 @@ If you're switching PCs or use multiple PCs and would like to include your fight
 
 The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker/FightHistoryData.json` - you may also replace this file entirely, this would be easy if you use FTP on your network.
 
-## Version History / ChangeLog
+## Version History / Changelog
 Dates are in yyyy/mm/dd
 - **1.5.7** _[2023/04/21]:_ Decently major fixes: Voidwaker spec support, DWH spec support (damage boost only, not def reduction) Support opal dragon bolts(e) in LMS for stronger cbows. Viggora's chainmace & Inquisitor's mace tracking (coded awhile ago but never updated). Thanks to random LMS lobby/bank players 'DannyMaulz' & 'ELL Cucuy' for helping me test the voidwaker spec before release.
 - **1.5.6** _[2022/09/18]:_ Decently major fixes: Osmuten's fang support (attacks & spec, thanks to Mazhar for this), adjusted opal & diamond bolts (e) accuracy increases since they were using PvM values, support newly added LMS items, detect LMS stats based on build type. Data format changed and was updated/migrated.
