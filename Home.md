@@ -18,7 +18,7 @@ Tracks PvP performance by keeping track of various stats. Only useful for 1v1 Pv
 
 More in-depth details on all of these stats below. If you are using the plugin outside LMS, be sure to check the configuration and set the stats, ring, and crossbow ammo according to what's more likely going to be used.
 
-Massive thanks to [Mazhar, @maz_rs on twitter](https://twitter.com/maz_rs) for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - deserved damage was mostly done by him, and that is definitely the most informative/valuable statistic of the plugin.
+Massive thanks to [Mazhar, @maz_rs](https://twitter.com/maz_rs) for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - deserved damage was mostly done by him, and that is definitely the most informative/valuable statistic of the plugin.
 
 ### This plugin is created for the official RuneLite client only, so please refrain from contacting me for issues unrelated to RuneLite.
 
