@@ -60,10 +60,11 @@ All weapon & gear stats are loaded dynamically. The exceptions to this are stats
 - Dragon Warhammer (only the damage boost, not the def reduction)
 
 #### Range: - Supported weapons/specs/ammo:
-Ammo is either specified in config, or assumed. LMS uses regular diamond bolts (e) or opal dragon bolts (e) depending on weapon used. Bolt specs assume no diary completion. Antifire potions & anti-dragon shields are never taken into account for dragonfire bolts, if chosen.
+Ammo is either specified in config, or assumed. In LMS, for crossbows, ammo is forced to be regular diamond bolts (e) or opal dragon bolts (e) depending on weapon used. Bolt specs assume no diary completion. Antifire potions & anti-dragon shields are never taken into account for dragonfire bolts, if chosen.
 - Rune Crossbow [config ammo]
 - Dragon Crossbow [config ammo]
 - Armadyl Crossbow **(w/ spec)** [config ammo]
+- Zaryte Crossbow [config ammo]
 - Dragon Hunter Crossbow [config ammo]
 - Blowpipe [config ammo]
 - Light Ballista [Dragon Javelins assumed]
