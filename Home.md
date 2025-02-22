@@ -185,8 +185,10 @@ If you're switching PCs or use multiple PCs and would like to include your fight
 
 The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker/FightHistoryData.json` - you may also replace this file entirely, this would be easy if you use FTP on your network.
 
-## Version History / Changelog
+## Version History / Changelog / Patch Notes
 Dates are in yyyy/mm/dd
+- **1.5.11** _[2025/02/22]:_ Fix: properly track deaths for players using alternative death animations, like the leagues ones. (Thanks to @Macweese for this fix!)
+- **1.5.10** _[2024/11/03]:_ Add common pvp rings, as well as support for varlamore weapons & venator bow (Thanks to @Macweese for these fixes!)
 - **1.5.9** _[2024/08/23]:_ Minor fix for a major bug: Plugin was unavailable due to the itemID offset changing from 512 to 2048, and we were still using hardcoded values. Old/existing fight data was not yet migrated, but should still persist so it can be updated/migrated in a future update.
 - **1.5.8** _[2024/01/16]:_ Minor fixes to adapt to new RuneLite APIs. "Flatlaf fix". Thanks to @YvesW for this fix!
 - **1.5.7** _[2023/04/21]:_ Decently major fixes: Voidwaker spec support, DWH spec support (damage boost only, not def reduction) Support opal dragon bolts(e) in LMS for stronger cbows. Viggora's chainmace & Inquisitor's mace tracking (coded awhile ago but never updated). Thanks to random LMS lobby/bank players 'DannyMaulz' & 'ELL Cucuy' for helping me test the voidwaker spec before release.
