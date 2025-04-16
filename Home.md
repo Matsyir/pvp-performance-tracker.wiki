@@ -187,6 +187,8 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 
 ## Version History / Changelog / Patch Notes
 Dates are in yyyy/mm/dd
+- **1.6.1** _[2025/04/15]:_ Improve HP tracking of the new KO chance tracking statistic (thanks to @Sacca-1 for the PR once again!)
+- **1.6.0** _[2025/04/12]:_ New statistic: KO chance tracking, both as count and percentage chance/sum of percentage chance. Big thanks to @Sacca-1 for this PR!
 - **1.5.11** _[2025/02/22]:_ Fix: properly track deaths for players using alternative death animations, like the leagues ones. (Thanks to @Macweese for this fix!)
 - **1.5.10** _[2024/11/03]:_ Add common pvp rings, as well as support for varlamore weapons & venator bow (Thanks to @Macweese for these fixes!)
 - **1.5.9** _[2024/08/23]:_ Minor fix for a major bug: Plugin was unavailable due to the itemID offset changing from 512 to 2048, and we were still using hardcoded values. Old/existing fight data was not yet migrated, but should still persist so it can be updated/migrated in a future update.
