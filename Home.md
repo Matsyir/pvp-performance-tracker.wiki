@@ -2,21 +2,25 @@
 
 Tracks PvP performance by keeping track of various stats. Only useful for 1v1 PvP fights that involve overhead prayers and/or gear switching, Last Man Standing being the perfect example. Multi will cause problems. Potentially inaccurate outside of LMS (but generally fine, unless you're using a very uncommon setup).
 
-**1.** Tracks if you successfully hit your opponent off-pray or not. For example, if your opponent is using protect from melee, you must hit him with magic or ranged for a successful off-pray hit.
+**1. | OP |** Tracks if you successfully hit your opponent off-pray or not. For example, if your opponent is using protect from melee, you must hit him with magic or ranged for a successful off-pray hit.
 
-**2.** Tracks deserved damage. Every hit, this looks at you and your opponent's current gear, and calculates average damage based on accuracy, max hit, & prayers. This does **not** track your *actual* hits in any way, it doesn't involve hitsplats.
+**2. | eD |** Tracks expected damage. Every hit, this looks at you and your opponent's current gear, and calculates average damage based on accuracy, max hit, & prayers. This does **not** track your *actual* hits in any way, it doesn't involve hitsplats. Due to the high variance in OSRS combat, it's normal for fights to commonly stray from this.
 
-**3.** Tracks damage dealt. Looks at hitsplats on both players and keeps a count of damage dealt.
+**3. | D |** Tracks damage dealt. Looks at hitsplats on both players and keeps a count of damage dealt.
 
-**4.** Tracks successful magic hits. Looks at how many magic attacks you hit (as opposed to splashing), and how many attacks you deserved to hit.
+**4. | M |** Tracks successful magic hits and overall magic luck. Looks at how many magic attacks you hit (as opposed to splashing), vs. how many magic attacks you expected to hit.
 
-**5.** Tracks successful offensive prayer usage. For example, using Rigour or Eagle Eye while ranging is a successful offensive prayer, but Augury while ranging is not. This data is only available for the client player, so opponents have no data.
+**5. | P |** Tracks successful offensive prayer usage. For example, using Rigour or Eagle Eye while ranging is a successful offensive prayer, but Augury while ranging is not. _This data is only available for the client player, so opponents have no data._
 
-**6.** Tracks HP healed during a fight. This includes all health restored: base regen, blood barrage, food, etc.. This data is only available for the client player, so opponents have no data.
+**6. | HP |** Tracks HP healed during a fight. This includes all health restored: base regen, blood barrage, food, etc.. _This data is only available for the client player, so opponents have no data._
 
-**7.** Tracks ghost barrages and their deserved damage during a fight. This data is only available for the client player, so opponents have no data.
+**7. | rH |** Tracks the amount of times you got attacked with melee or range while wearing robes. You don't want to be wearing robes while tanking - the lower, the better.
 
-More in-depth details on all of these stats below. If you are using the plugin outside LMS, be sure to check the configuration and set the stats, ring, and crossbow ammo according to what's more likely going to be used.
+**8. | KO |** Tracks every 'chance' to KO you got based on your max hits vs. opponent's HP, and gives you an overall chance to KO based on every chance you got. Opponent HP isn't perfectly tracked, and hitsplat timings are weird, so this isn't 100% reliable, but generally close enough.
+
+**9. | GB |** Tracks ghost barrages and their deserved damage during a fight. This is likely irrelevant, unless you are fighting in PvP arena and the fight lasted over 2-3 minutes. _This data is only available for the client player, so opponents have no data._
+
+More in-depth details on all of these stats below. If you are using the plugin outside LMS, be sure to check the configuration and set the stats, ring, and crossbow ammo according to what you're most likely to use.
 
 Massive thanks to [Mazhar, @maz_rs](https://twitter.com/maz_rs) for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - deserved damage was mostly done by him, and that is definitely the most informative/valuable statistic of the plugin.
 
@@ -37,10 +41,10 @@ The stats are displayed as such: "successful off-pray hits / total attacks (succ
 ### Supported Weapons (Off-pray hits)
 It would take forever to make a nicely formatted list of these, and on top of that many weapon animations are re-used, so more than I know are supported. Check out the variable names & comments in [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/models/AnimationData.java) for a full breakdown of supported weapons/what I've tested. All LMS gear should be supported, as well as general popular pking gear, including some less common weapons like anchor, the 4 godsword specs, revenant weapons, dmace, etc. Basically all F2P weapons should be supported as well but I don't think this would be useful for F2P. There are surely some uncommon but relevant weapons or specs I forgot about so feel free to submit those as an issue if you notice it in a fight, or not mentioned in the file.
 
-## Statistic #2: Deserved Damage
-This directly takes all of you and your opponent's gear, calculates the total stats, and gives you an average damage value, using OSRS accuracy/damage calculations, depending on opponent's gear, pray, if you're using a special attack, among other factors. It does not involve hitsplats in any way, does not look at actual damage dealt. It only calculates average "deserved" damage, and displays the cumulative value for that fight and the difference with the opponent. For example, if you've dealt 3 attacks, granting 14, 9, and 12 damage respectively, you'd have 35 total deserved damage. If your opponent had 40 damage at the time, your deserved damage would be displayed as "35 (-5)".
+## Statistic #2: Expected Damage
+This gives you an average expected damage value, using OSRS accuracy/damage calculations, depending on opponent's gear, pray, if you're using a special attack, and a few other factors. It does not involve hitsplats in any way, does not look at actual damage dealt. It only calculates average "expected" damage, and displays the cumulative value for that fight and the difference with the opponent. For example, if you've dealt 3 attacks, granting 10, 20, and 5 damage respectively, you'd have 35 total expected damage. If your opponent had a total of 40 expected damage at the time, your expected damage would be displayed as "35 (-5)".
 
-Currently, it does not check for offensive prayers. It assumes that you always use the right offensive prayer, and it assumes that you are using one of the 25% prayers for defence, but not augury while getting maged, since you would more likely be trying to range/melee at that time. We could detect the player's offensive prayer, but not the opponent's. To make that fair, we use equal estimations for both players, and the inaccuracies should be handed out evenly.
+Currently, it does not check for offensive prayers. It assumes that you always use the right offensive prayer, and it assumes that you are using one of the 25% prayers for defence, but not augury while getting maged, since you would more likely be trying to range/melee at that time. We could detect the player's offensive prayer, but not the opponent's. To make that fair, we use equal estimations for both players, such that the inaccuracies should be handed out evenly in close matchups.
 
 This also is not 100% reliable, but it too should work in the vast majority of cases. This component is able to retrieve item stats dynamically, from cached wiki data, for the vast majority of relevant items. Some very obscure items won't have stats. One problem is bolts/ammo, we can't detect which are used, so there are configs to choose which ones are used for the estimations. Another is rings, we can't detect that either. Base spell damage also needs to be hardcoded based on animation, which is not completely possible since animations are shared between different spells. However, all other melee gear stats or general range/mage gear stats can be automatically retrieved and used for damage calculations.
 
@@ -96,19 +100,19 @@ Based on animations, which are re-used for many spells, so can't be fully accura
 - Fire Surge/Wave/Blast (Any elemental variant will use fire, and fire strike will be treated as fire blast since they use the same animation)
 
 ## Statistic #3: Damage Dealt
-This is very straightforward, it is actual damage dealt, looking at hitsplats. This should be completely reliable, even if the attack animation is unknown. The only thing that would cause this to fail is if the player runs far enough so that they aren't rendered at all while they get hit (and you never see the hitsplat). It is displayed with the difference compared to the opponent, similarly to deserved damage.
+This is very straightforward, it is actual damage dealt, looking at hitsplats. This should be completely reliable, even if the attack animation is unknown. The only thing that would cause this to fail is if the player runs far enough so that they aren't rendered at all while they get hit (and you never see the hitsplat). It is displayed with the difference compared to the opponent, similarly to expected damage.
 
 ## Statistic #4: Magic Hits
-This tracks how many magic attacks you successfully hit, in other words, attacks where you _don't_ splash. It also tracks your magic accuracy every magic attack, and saves "deserved" number of successful magic hits. The "deserved magic hits" number is effectively a cumulative total of your accuracy(0-1) every time you use magic. The stats are displayed as `successfulHitCount / totalMagicAtkCount (luck%)`. You can find the number of "deserved hits" on the tooltip (when hovering over the statistic). The luck percentage works as such:
+This tracks how many magic attacks you successfully hit, in other words, attacks where you _don't_ splash. It also tracks your magic accuracy every magic attack, and saves "expected" number of successful magic hits. The "expected magic hits" number is effectively a cumulative total of your accuracy(0-1) every time you use magic. The stats are displayed as `successfulHitCount / totalMagicAtkCount (luck%)`. You can find the number of "expected hits" on the tooltip (when hovering over the statistic). The luck percentage works as such:
 * 100%: expected luck/RNG
-* Above 100%: lucky (more successful hits than deserved). 200% = hit 2x more than deserved.
-* Under 100%: unlucky (less successful hits than deserved). 0% = every attack splashed, didn't hit once.
+* Above 100%: lucky (more successful hits than expected). 200% = hit 2x more than expected.
+* Under 100%: unlucky (less successful hits than expected). 0% = every attack splashed, didn't hit once.
 
-So for example, if you have 12/15 (133%) as this statistic, then you successfully hit 12 of 15 attacks, and you got more than you deserved meaning you were lucky. You deserved to hit 9 (this would be on the tooltip, or feel free to check the formula for it below).
+So for example, if you have 12/15 (133%) as this statistic, then you successfully hit 12 of 15 attacks, and you got more than you expected meaning you were lucky. You expected to hit 9 attacks in this case (this would be on the tooltip, or feel free to check the formula for it below).
 
 The percentage is calculated as: `(successfulHitCount / deservedHitCount)`. Or the deservedHitCount can be derived from `(successfulHitCount / luckPercentage)`.
 
-Bare in mind that the accuracy is calculated the same way as in the Deserved Damage statistic, this means it also suffers from the same imperfections. Namely, Augury is always assumed to be enabled while casting, and never used while getting hit. This can make your magic hit stats appear overwhelmingly unlucky, if your opponent often uses Augury defensively, or if you don't consistently use it while casting. This can be fixed by using the Fight Analysis/Merge.
+Bare in mind that the accuracy is calculated the same way as in the Expected Damage statistic, this means it also suffers from the same imperfections. Namely, Augury is always assumed to be enabled while casting, and never used while getting hit. This can make your magic hit stats appear overwhelmingly unlucky, if your opponent often uses Augury defensively, or if you don't consistently use it while casting.
 
 ## Statistic #5: Offensive Prayers
 This tracks how many offensive prayers you got successfully. Displayed similarly to successful off-pray attacks: successfulOffensivePrayerCount / totalAttackCount (success%). This data is only available for the client player, not opponents.
@@ -124,45 +128,76 @@ The following offensive prayers are tracked:
 ## Statistic #6: HP Healed
 This is also straightforward to use, this feature tracks all increases in the main player's HP level during a fight and saves the total health restored during a fight, including regen from all sources.
 
-## Statistic #7: Ghost Barrages
-Tracks ghost barrages and their deserved damage during a fight. This data is only available for the client player, so opponents have no data. A ghost barrage is when a player casts barrage without any animation, so it's an invisible barrage. They happen under specific pid-related conditions, so they're especially a problem in duel arena where pid doesn't change. This statistic is likely not very relevant, unless you participate in high-level fights at duel arena. This statistic assumes any magic xp without a magic attack animation to go with it is a barrage, so it isn't accurate if you aren't actually using barrage.
+## Statistic #7: Hits on Robes
+(WIP section)
 
-## Fight Log
+## Statistic #8: KO Chances
+(WIP section)
+
+## Statistic #9: Ghost Barrages
+Tracks ghost barrages and their expected damage during a fight. This data is only available for the client player, so opponents have no data. A ghost barrage is when a player casts barrage without any animation, so it's an invisible barrage. They happen under specific pid-related conditions, so they're especially a problem in duel arena where pid doesn't change. This statistic is likely not very relevant, unless you participate in high-level fights at duel arena. This statistic assumes any magic xp without a magic attack animation to go with it is a barrage, so it isn't accurate if you aren't actually using barrage.
+
+## Fight Logs & Detail windows
 When you click on a fight, it will open up a new window displaying a table of all attacks dealt during the fight for both players, including as many details as possible like attack style, minimum/maximum hit, accuracy, average hit, was it a special attack, was it off-pray, etc. This should be relatively straightforward to use if you want to.
 
 If you click on any row within this table of attack logs, it will open up a new window with detailed information about each attack, including gear, prayers, detected animation/combat style, and stats (although, unless using the fight analysis, stats will always be the config's stats, or detected LMS build stats)
 
+You can also right click a fight to see a quick summary of attacks & weapons used.
+
 ![Fight Log Panel & Fight Log Detail Panel](https://i.imgur.com/OVX2ArX.png)
 
 ## Fight Analysis/Fight Merge
-**This occasionally has invalid results, be wary of the results. If the total number of attacks in the merged fight is equal to the total number of attacks in the initial fight, it should be good.**
+**This feature has been broken for quite some time and was removed for the time being, see PvP-Hub below for similar functionality**.
 
-This panel is used to merge two opposing fighters' fight data in order to get more accurate stats about the fight, since some data is only available client-side. Both data entries should come from the same fight, but from two different clients.
+## PvP-Hub
+Generously created & hosted by [LogicalSolutions](https://github.com/LogicalSoIutions), and introduced in 1.7.4, this
+new opt-in feature automatically uploads all of your fights to the [PvP-Hub website](https://osrs.pvp-hub.com), where it can be publicly viewed by
+anyone. This is disabled by default - the plugin remains entirely client-side if you do not manually opt-into this
+feature, and there will be a warning popup when you attempt to do so.
 
-### To copy/send data:
-* Step 1: Select the right click option "Copy Fight Data (advanced)". This will copy the data to your clipboard. Note that for the right click options to appear, you must right click an area without text.
-  * ![Send data step 1](https://i.imgur.com/43rPOhQ.png)
-* Step 2: Send data to opponent via whichever messaging/file transfer platform you prefer.
-  * Discord message info: Unfortunately, the fight data will most likely be over 2,000 characters, so it can't directly be sent as text on Discord. However, Discord supports attachments, and pasting the data in Discord will instantly put it into a text file which can easily be downloaded and copied. This is the most convenient way. You should be safe from malicious files as long as you only open **text files** in **text editors**. If you're comfortable with that, then the following image is fine, just upload. If random text files scare you or your opponent, I would recommend using [pastebin](https://pastebin.com/).
-  * ![Send data step 2](https://i.imgur.com/a0RpMHz.png)
+### Why does this PvP-Hub setting say my IP is being requested?
 
-### To setup a merge:
-* Step 1: Open the fight analysis panel
-  * If you want to merge one of your fights, you can right click the fight and open the Fight Analysis panel with your data already filled in. If you didn't participate in the fight, you can find the same right click option on the "Total Stats Panel" at the top. You won't get right click options if your mouse is hovering over the text/stats, you need to be on empty space in between.
-  * ![Merge setup step 1](https://i.imgur.com/NPRqMRg.png)
-* Step 2: Fill in both fight data fields, and click the merge button.
+To use this feature, the plugin needs to send some fight data to a server:
 
-Voila! The fights should be merged if the data was valid and came from the same fight, from two clients as expected.
+https://osrs.pvp-hub.com
 
-![Merged results](https://i.imgur.com/MBPRowh.png)
+Like any website or online service, that server is reached through an IP address. This is simply how devices communicate over the internet.
 
-When using this, the following stats are applied to deserved damage & deserved magic hits:
-* Offensive prayers, instead of always being correct
-* Boosted or drained levels (e.g from brewing down), instead of using config stats
-* The magic defence buff from Augury, instead of assuming Piety/Rigour while getting maged (if you have augury enabled, you get 1.25x magedef & def, and 1.25x def otherwise)
+When the plugin sends data to the server, the server can technically see the IP address the request came from. This is normal for any internet request. However, your IP address is not stored or logged. The server receives the request, processes it, and does not save your IP.
+
+The website source code is available here:
+
+[View the source code on GitHub](https://github.com/LogicalSoIutions/osrs-pvp-performance-tracker-website)
+
+This feature is completely optional.
+
+- The setting is disabled by default.
+- If the checkbox is disabled, no data is sent to the server. If it is enabled, data is only sent to the server when you
+  finish a fight. This data includes your fight data, IP, and a uniquely generated fight ID. It includes your RSN unless
+  you also enable the "Hide RSN on PvP-Hub" option.
+- If you enable it, and your opponent also has it enabled, the website can automatically use Advanced Analysis.
+- Advanced Analysis lets you view the full fight, including more accurate calculations, extra details such as ammo,
+  rings used, and more.
+- If your opponent does not have the plugin, or has this setting disabled, the plugin will use your existing gear settings instead.
+
+### Hide RSN on PvP-Hub
+
+If "Hide RSN on PvP-Hub" is enabled, the plugin replaces your RSN in PvP-Hub uploads with a generated name like
+`Hidden-ABCDE`.
+
+This is not based on your device, hardware, Windows username, or RuneScape account. The plugin creates a random ID once,
+stores it locally in your RuneLite profile config, and derives the `Hidden-XXXXX` name from that ID. The hidden name is
+stable so your uploaded fights can still be grouped under the same hidden identity.
+
+Your hidden name is shown in the PvP Performance Tracker side panel while this setting is enabled. If you want to keep
+that hidden identity private, do not show the panel on stream, screenshots, or screen share.
+
+To change your hidden name, reset the stored anonymous ID. You can do this with RuneLite's native config reset button, or
+manually by removing the `pvpHubAnonymousId` value from your RuneLite profile data for this plugin. After it is removed,
+the plugin will generate a new random ID the next time the hidden name is needed.
 
 ## Known issues
-- **Occasionally, certain attacks won't be counted**, since their animation will be cancelled/stalled and the attack will go undetected. Since attack styles are currently determined using animations, I don't think it's possible to fix at the moment. This is uncommonly seen with Ice Barrage, and very common when using darts on rapid. You can notice this happen if you attack, but don't see any changes to stats (except damage dealt, which does not rely on animations). **It's rare enough that it's not too significant of a problem.**
+- **Occasionally, certain attacks won't be counted**, since their animation will be cancelled/stalled and the attack will go undetected. Also known as ghost attacks. Since attack styles are currently determined using animations, I don't think it's possible to fix at the moment. This is uncommonly seen with Ice Barrage, and very common when using darts on rapid. You can notice this happen if you attack, but don't see any changes to stats (except damage dealt, which does not rely on animations). **This is generally rare enough that it's not too significant of a problem.**
 - **Double deaths are not tracked.** This can be fixed using the onPlayerDeath event - it's changing how the existing code works around deaths that is tricky.
 - There is no attempt to support multi at the moment, but I would assume it works to a certain extent, on 1 opponent at a time.
 - Attacks before both players attacked each-other are not saved. This is an unintended consequence of preventing unrelated interactions during a fight being interpreted as getting a new target/starting a new fight. (2021/01/19 update: This may have accidentally been fixed at some point, I haven't seen it in a while, but I'm not sure)
@@ -172,7 +207,7 @@ Not because they can't work, simply because I don't have their AnimationIDs.
 - **Nightmare staves**: Only the Volatile Nightmare Staff is currently supported.
 
 ## Troubleshooting
-- If the plugin isn't working and fails to launch or create the panel, go to the config, hit "Reset", and then turn the plugin off and on again. This should resolve any data-related problems.
+- If the plugin isn't working and fails to launch or create the panel, go to the config, hit "Reset", and then turn the plugin off and on again. This should resolve any data-related problems. Beware that this resets your fight history, so back it up if you want to.
 - If you get lag spikes upon a fight ending, it will help to reduce the limit in the config, or reset your fight history (by right-clicking the total stats panel).
 
 **This plugin is created for the official RuneLite client only, so please refrain from contacting me for issues unrelated to RuneLite.**
@@ -183,10 +218,14 @@ If you're switching PCs or use multiple PCs and would like to include your fight
 2. Paste the data into a text document and save that to the cloud where you can access it from your new PC, or transfer files however you prefer.
 3. On your new PC, right click the total stats panel and click "Import Fight History", paste the data, and press OK. The data should be imported from there and added to any existing stats.
 
-The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker/FightHistoryData.json` - you may also replace this file entirely, this would be easy if you use FTP on your network.
+The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker2/FightHistoryData.json` - you may also replace this file entirely.
 
 ## Version History / Changelog / Patch Notes
 Dates are in yyyy/mm/dd
+- **1.7.4** _[yyyy/mm/dd]_ added opt-in upload to PvP-Hub | proper changelog TBD
+- **1.7.3** _[yyyy/mm/dd]_ changelog TBD
+- **1.7.2** _[yyyy/mm/dd]_ changelog TBD
+- **1.7.1** _[yyyy/mm/dd]_ changelog TBD
 - **1.7.0** _[Merge Pending, gonna be after dmm]:_ New statistic, 'hits on robes', tracks how many times you got hit by range/mage while wearing robes, which you want to avoid. Configurable to look at either robes, both robes, bottom, or top. New basic Frame/Window "Display Attack Summary", shows a basic overview of attacks used (like a simplified/summary fight log). Various calculation tweaks/improvements, label clarifications, and various internal code cleanup. Thanks to @Sacca-1 for implementing hits on robes + tweaks, and @OstlerDev for a fight detection tweak.
 - **1.6.3** _[2025/06/06]:_ Fix: A rare crash was introduced in 1.6.2, patched that. Thanks to Adam for the heads up & guidance/suggestions. Apparently some players in dmmt were affected, sorry about that 😢. It was a weird threading issue that didn't come up often and wasn't seen even after over 10hrs of testing.
 - **1.6.2** _[2025/05/13]:_ Further improve HP tracking of the new KO chance tracking statistic (thanks to @Sacca-1 for the PR again!). Also proper support for deadman skins of voidwaker, ags, dark bow, volatile. Added on-update message
