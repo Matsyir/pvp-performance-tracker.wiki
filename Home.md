@@ -231,10 +231,11 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 
 ## Version History / Changelog / Patch Notes
 Dates are in yyyy/mm/dd
-- **1.7.4** _[yyyy/mm/dd]_ added opt-in upload to PvP-Hub | proper changelog TBD
-- **1.7.3** _[yyyy/mm/dd]_ changelog TBD
-- **1.7.2** _[yyyy/mm/dd]_ changelog TBD
-- **1.7.1** _[yyyy/mm/dd]_ changelog TBD
+- **1.7.5** _[yyyy/mm/dd]_ Fix: properly apply guaranteed expected damage from bolt procs (still being averaged on every hit)
+- **1.7.4** _[2026/06/18]_ Added opt-in upload to PvP-Hub. Massive thanks to @LogicalSolutions for creating & hosting this feature, as well as being quick with communication & revisions! Also fixed some LMS issues: the dragon cbow newly included to the max/med build had no ammo assigned to it, so it had no range strength and almost no expected damage. Zerk builds were failing to be detected ever since the defence went from 45 to 50 like 2 years ago, so the stats were incorrect.
+- **1.7.3** _[2026/03/25]_ Fix bow of Faerdhinen itemID issues after game data update, adjustments to include new LMS changes. Thanks to @Sacca-1 for these fixes!
+- **1.7.2** _[2026/03/20]_ Track ely damage reduction & SOTD spec melee damage reduction, by tracking the spotanim shown on players for these effects. Also displays when these proc in the fight logs. Improved KO chance for dragon claws & dark bow special attacks. Scorching bow now correctly uses dragon arrows for its ammo. Thanks to @Sacca-1 for these fixes!
+- **1.7.1** _[2025/11/28]_ Support for god spells, special attacks for arkan blade, burning claws & dark bow. Double deaths now tracked. New statistic labels & improved tooltips. Various calculation & detection improvements. Renamed Deserved damage to Expected damage. Thanks to @Sacca-1 for many fixes included here
 - **1.7.0** _[Merge Pending, gonna be after dmm]:_ New statistic, 'hits on robes', tracks how many times you got hit by range/mage while wearing robes, which you want to avoid. Configurable to look at either robes, both robes, bottom, or top. New basic Frame/Window "Display Attack Summary", shows a basic overview of attacks used (like a simplified/summary fight log). Various calculation tweaks/improvements, label clarifications, and various internal code cleanup. Thanks to @Sacca-1 for implementing hits on robes + tweaks, and @OstlerDev for a fight detection tweak.
 - **1.6.3** _[2025/06/06]:_ Fix: A rare crash was introduced in 1.6.2, patched that. Thanks to Adam for the heads up & guidance/suggestions. Apparently some players in dmmt were affected, sorry about that 😢. It was a weird threading issue that didn't come up often and wasn't seen even after over 10hrs of testing.
 - **1.6.2** _[2025/05/13]:_ Further improve HP tracking of the new KO chance tracking statistic (thanks to @Sacca-1 for the PR again!). Also proper support for deadman skins of voidwaker, ags, dark bow, volatile. Added on-update message
