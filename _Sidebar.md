@@ -9,7 +9,7 @@
   * [Stat #7: Hits on Robes](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-7-hits-on-robes)
   * [Stat #8: KO Chances](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-8-ko-chances)
   * [Stat #9: Ghost Barrages](https://github.com/Matsyir/pvp-performance-tracker/wiki#statistic-7-ghost-barrages)
-  * [Fight Log](https://github.com/Matsyir/pvp-performance-tracker/wiki#fight-log)
+  * [Fight Logs & Detail Windows](https://github.com/Matsyir/pvp-performance-tracker/wiki#fight-logs--detail-windows)
   * [Fight Analysis/Merge](https://github.com/Matsyir/pvp-performance-tracker/wiki#fight-analysisfight-merge)
   * [PvP Hub Website](https://github.com/Matsyir/pvp-performance-tracker/wiki#pvp-hub)
   * [Known Issues](https://github.com/Matsyir/pvp-performance-tracker/wiki#known-issues)
