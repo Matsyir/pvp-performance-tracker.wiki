@@ -15,4 +15,4 @@
   * [Known Issues](https://github.com/Matsyir/pvp-performance-tracker/wiki#known-issues)
   * [Troubleshooting](https://github.com/Matsyir/pvp-performance-tracker/wiki#troubleshooting)
   * [Data Import/Export](https://github.com/Matsyir/pvp-performance-tracker/wiki#data-importexport)
-  * [Version History/Changelog](https://github.com/Matsyir/pvp-performance-tracker/wiki#version-history--changelog--patch-notes)
+  * [Patch Notes & Version History](https://github.com/Matsyir/pvp-performance-tracker/wiki#version-history--changelog--patch-notes)
