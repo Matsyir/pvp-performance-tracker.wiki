@@ -221,13 +221,13 @@ Not because they can't work, simply because I don't have their AnimationIDs.
 
 **This plugin is created for the official RuneLite client only, so please refrain from contacting me for issues unrelated to RuneLite.**
 
-## Data Import/Export
+## Data Import, Export and Backup
 If you're switching PCs or use multiple PCs and would like to include your fight history in both clients, you'll need to manually import it, since it is only saved on the initial PC. Here's how:
 1. On your initial PC where you have stats saved, right click the total stats panel, click "Copy Fight History", and that will copy the data to your clipboard.
 2. Paste the data into a text document and save that to the cloud where you can access it from your new PC, or transfer files however you prefer.
 3. On your new PC, right click the total stats panel and click "Import Fight History", paste the data, and press OK. The data should be imported from there and added to any existing stats.
 
-The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker2/FightHistoryData.json` - you may also replace this file entirely.
+The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker2/FightHistoryData.json` - you may also replace this file entirely, or copy it to create a backup. You should be fine to leave backups in this folder as long as you give them a unique name, but if you want to be extra safe you should copy them elsewhere.
 
 ## Version History & Patch Notes
 Dates are in yyyy-mm-dd
