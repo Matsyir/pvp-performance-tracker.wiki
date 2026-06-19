@@ -1,28 +1,33 @@
 # PvP Performance Tracker Wiki
+[![Active Installs](http://img.shields.io/endpoint?url=https://api.runelite.net/pluginhub/shields/installs/plugin/pvp-performance-tracker)](https://runelite.net/plugin-hub/Matsyir) [![Plugin Rank](http://img.shields.io/endpoint?url=https://api.runelite.net/pluginhub/shields/rank/plugin/pvp-performance-tracker)](https://runelite.net/plugin-hub)
 
-Tracks PvP performance by keeping track of various stats. Only useful for 1v1 PvP fights that involve overhead prayers and/or gear switching, Last Man Standing being the perfect example. Multi will cause problems. Potentially inaccurate outside of LMS (but generally fine, unless you're using a very uncommon setup).
+Tracks PvP performance by keeping track of various stats. Mostly useful for 1v1 PvP fights that involve overhead prayers and/or gear switching, Last Man Standing & PvP arena "NHing" being the perfect examples. Multi will cause problems. **Potentially inaccurate:** there are some imperfections and assumptions in this plugin, but it is generally accurate for most popular gear setups & spec weapons. 
 
-**1. | OP |** Tracks if you successfully hit your opponent off-pray or not. For example, if your opponent is using protect from melee, you must hit him with magic or ranged for a successful off-pray hit.
+This plugin was created with significant help from [Mazhar, @maz_rs](https://twitter.com/maz_rs) - notably for the idea & implementation of expected damage (previously deserved damage), as well as a few other helpful suggestions & fixes.
 
-**2. | eD |** Tracks expected damage. Every hit, this looks at you and your opponent's current gear, and calculates average damage based on accuracy, max hit, & prayers. This does **not** track your *actual* hits in any way, it doesn't involve hitsplats. Due to the high variance in OSRS combat, it's normal for fights to commonly stray from this.
+Massive thanks to [all other contributors](https://github.com/Matsyir/pvp-performance-tracker/graphs/contributors) as well! No matter how big or small your contribution, this plugin wouldn't be where it is today without everyone's help.
 
-**3. | D |** Tracks damage dealt. Looks at hitsplats on both players and keeps a count of damage dealt.
+**🔶 1. | OP |** Tracks if you successfully hit your opponent off-pray or not. For example, if your opponent is using protect from melee, you must hit him with magic or ranged for a successful off-pray hit.
 
-**4. | M |** Tracks successful magic hits and overall magic luck. Looks at how many magic attacks you hit (as opposed to splashing), vs. how many magic attacks you expected to hit.
+**🔶 2. | eD |** Tracks expected damage. Every hit, this looks at you and your opponent's current gear, and calculates average damage based on accuracy, max hit, & prayers. This does **not** track your *actual* hits in any way, it doesn't involve hitsplats. Due to the high variance in OSRS combat, it's normal for fights to commonly stray from this.
 
-**5. | P |** Tracks successful offensive prayer usage. For example, using Rigour or Eagle Eye while ranging is a successful offensive prayer, but Augury while ranging is not. _This data is only available for the client player, so opponents have no data._
+**🔶 3. | D |** Tracks damage dealt. Looks at hitsplats on both players and keeps a count of damage dealt.
 
-**6. | HP |** Tracks HP healed during a fight. This includes all health restored: base regen, blood barrage, food, etc.. _This data is only available for the client player, so opponents have no data._
+**🔶 4. | M |** Tracks successful magic hits and overall magic luck. Looks at how many magic attacks you hit (as opposed to splashing), vs. how many magic attacks you expected to hit.
 
-**7. | rH |** Tracks the amount of times you got attacked with melee or range while wearing robes. You don't want to be wearing robes while tanking - the lower, the better.
+**🔶 5. | P |** Tracks successful offensive prayer usage. For example, using Rigour or Eagle Eye while ranging is a successful offensive prayer, but Augury while ranging is not. _This data is only available for the client player, so opponents have no data._
 
-**8. | KO |** Tracks every 'chance' to KO you got based on your max hits vs. opponent's HP, and gives you an overall chance to KO based on every chance you got. Opponent HP isn't perfectly tracked, and hitsplat timings are weird, so this isn't 100% reliable, but generally close enough.
+**🔶 6. | HP |** Tracks HP healed during a fight. This includes all health restored: base regen, blood barrage, food, etc.. _This data is only available for the client player, so opponents have no data._
 
-**9. | GB |** Tracks ghost barrages and their deserved damage during a fight. This is likely irrelevant, unless you are fighting in PvP arena and the fight lasted over 2-3 minutes. _This data is only available for the client player, so opponents have no data._
+**🔶 7. | rH |** Tracks the amount of times you got attacked with melee or range while wearing robes. You don't want to be wearing robes while tanking - the lower, the better.
+
+**🔶 8. | KO |** Tracks every 'chance' to KO you got based on your max hits vs. opponent's HP, and gives you an overall chance to KO based on every chance you got. Opponent HP isn't perfectly tracked, and hitsplat timings are weird, so this isn't 100% reliable, but generally close enough.
+
+**🔶 9. | GB |** Tracks ghost barrages and their expected damage during a fight. This is likely irrelevant, unless you are fighting in PvP arena and the fight lasted over 2-3 minutes. _This data is only available for the client player, so opponents have no data._
 
 More in-depth details on all of these stats below. If you are using the plugin outside LMS, be sure to check the configuration and set the stats, ring, and crossbow ammo according to what you're most likely to use.
 
-Massive thanks to [Mazhar, @maz_rs](https://twitter.com/maz_rs) for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - deserved damage was mostly done by him, and that is definitely the most informative/valuable statistic of the plugin.
+Massive thanks to [Mazhar, @maz_rs](https://twitter.com/maz_rs) for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - expected damage was mostly done by him, and that is definitely the most informative/valuable statistic of the plugin.
 
 ### This plugin is created for the official RuneLite client only, so please refrain from contacting me for issues unrelated to RuneLite.
 
@@ -34,9 +39,9 @@ UI Overview (from 1.5.0):
 ![Plugin Overview Image](https://i.imgur.com/LkQGda3.png)
 
 ## Statistic #1: Off-pray hits
-The stats are displayed as such: "successful off-pray hits / total attacks (success %)". See the gif/video or panel for example. The success percentage will be green if it is the highest one. The success percentage is not a guaranteed way of determining if a player performed the best. It is a good general idea, but it is merely saying who hit off-pray more often than on-pray. You need to take into account weapons' attack speeds, total number of attacks, and armor used while attacking to get the full picture, but nonetheless this is a helpful metric to have. Combined with the deserved damage, we can pretty much figure out who performed better.
+The stats are displayed as such: "successful off-pray hits / total attacks (success %)". See the gif/video or panel for example. The success percentage will be green if it is the highest one. The success percentage is not a guaranteed way of determining if a player performed the best. It is a good general idea, but it is merely saying who hit off-pray more often than on-pray. You need to take into account weapons' attack speeds, total number of attacks, and armor used while attacking & tanking to get the full picture, but nonetheless this is a helpful metric to have. Combined with the expected damage, it gives a pretty good result.
 
-**I can't guarantee accuracy for use outside of LMS**, because of the way attack styles are determined: that is by checking the Player's current animation. There are definitely a few random weapons I still haven't thought about that won't be included. But I am **confident it will work in over 90% of cases**, since people tend to stick to fairly common pking loadouts. Thankfully, most weapons AnimationIDs are re-used (e.g all normal scim slashes share one animation, crossbow is same with all bolts). Due to this, loads of weapons I haven't even tested are supported.
+**I can't guarantee accuracy for use outside of LMS**, because of the way attack styles are determined: that is by checking the Player's current animation. There are definitely a few random weapons I still haven't thought about that won't be included. But I am **confident it will work in over 90% of cases**, since people tend to stick to fairly common PvP loadouts. Thankfully, most weapons AnimationIDs are re-used (e.g all normal scim slashes share one animation, crossbow is same with all bolts). Due to this, loads of weapons we haven't even tested are supported.
 
 ### Supported Weapons (Off-pray hits)
 It would take forever to make a nicely formatted list of these, and on top of that many weapon animations are re-used, so more than I know are supported. Check out the variable names & comments in [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/models/AnimationData.java) for a full breakdown of supported weapons/what I've tested. All LMS gear should be supported, as well as general popular pking gear, including some less common weapons like anchor, the 4 godsword specs, revenant weapons, dmace, etc. Basically all F2P weapons should be supported as well but I don't think this would be useful for F2P. There are surely some uncommon but relevant weapons or specs I forgot about so feel free to submit those as an issue if you notice it in a fight, or not mentioned in the file.
@@ -48,10 +53,12 @@ Currently, it does not check for offensive prayers. It assumes that you always u
 
 This also is not 100% reliable, but it too should work in the vast majority of cases. This component is able to retrieve item stats dynamically, from cached wiki data, for the vast majority of relevant items. Some very obscure items won't have stats. One problem is bolts/ammo, we can't detect which are used, so there are configs to choose which ones are used for the estimations. Another is rings, we can't detect that either. Base spell damage also needs to be hardcoded based on animation, which is not completely possible since animations are shared between different spells. However, all other melee gear stats or general range/mage gear stats can be automatically retrieved and used for damage calculations.
 
-The damage calculations were taken from a variety of sources, including but not limited to, the official osrs wiki, Bitterkoekje & Koekenpan's dps spreadsheet (as well as some direct knowledge from them, big thanks!), a remake of Bitterkoekje's old combat formulas thread, QFC: `317-318-461-66138854`. The damage calculations can be found all across [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/controllers/PvpDamageCalc.java). Range Ammo Data is in [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/models/RangeAmmoData.java). 
+The damage calculations were taken from a variety of sources, including but not limited to, the official osrs wiki, Bitterkoekje & Koekenpan's dps spreadsheet (as well as some direct knowledge from them, big thanks!), a remake of Bitterkoekje's old combat formulas thread, QFC: `317-318-461-66138854`. The damage calculations can be found all across [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/controllers/PvpDamageCalc.java). Range Ammo Data is in [this file](https://github.com/Matsyir/pvp-performance-tracker/blob/master/src/main/java/matsyir/pvpperformancetracker/models/RangeAmmoData.java).
+
+This statistic used to be referred to as "Deserved Damage'. The functionality was not changed when it was renamed to Expected Damage.
 
 **Stats are currently fixed for both the player and opponent**, they can be changed from the config, but the default stats are currently potted max main stats: 118 Attack/Strength, 120 Defence, 112 Range, 99 Magic
-### Supported Weapons (Deserved Damage)
+### Supported Weapons (Expected Damage)
 All weapon & gear stats are loaded dynamically. The exceptions to this are stats for rings and ammo (bolts/arrows), and base magic spell damage. We can't detect what bolts/rings are used, and we must manually hardcode all base spell damage. Special attacks with damage or accuracy modifiers also have to be manually hardcoded.
 #### Melee - Supported special attacks:
 - Dragon Claws
