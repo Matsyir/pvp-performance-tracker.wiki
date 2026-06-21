@@ -230,7 +230,7 @@ If you're switching PCs or use multiple PCs and would like to include your fight
 The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker2/FightHistoryData.json` - you may also replace this file entirely, or copy it to create a backup. You should be fine to leave backups in this folder as long as you give them a unique name, but if you want to be extra safe you should copy them elsewhere.
 
 ## Version History & Patch Notes
-Dates are in `yyyy-mm-dd`. You may be able to find additional details in the _PR_ link beside the version number, but not always.
+Dates are in `yyyy-mm-dd`. You may be able to find additional details in the _PR_ link beside the version number.
 - 🔶`1.7.5` [PR](https://github.com/runelite/plugin-hub/pull/12730) `2026-06-20`: Properly apply guaranteed expected damage from bolt procs (still being averaged on every hit) \(Thx to [@LogicalSolutions](https://github.com/LogicalSoIutions) for the fix, and Port Khazard for spotting this issue\). Various LMS fixes: default to B-ring(i) instead of normal, properly use LMS bolts where relevant. Config clarifications. Removed unimbued rings from ring config.
 
   _1.7.5 was originally released on 2026-06-19, but Adam decided to revert to 1.7.3 for the DMM finale to avoid any new potential rare issues, as we've seen occur in a previous DMM breach (totally understandable)_
