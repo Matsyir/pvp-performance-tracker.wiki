@@ -207,9 +207,7 @@ stable so your uploaded fights can still be grouped under the same hidden identi
 Your hidden name is shown in the PvP Performance Tracker side panel while this setting is enabled. If you want to keep
 that hidden identity private, do not show the panel on stream, screenshots, or screen share.
 
-To change your hidden name, reset the stored anonymous ID. You can do this with RuneLite's native config reset button, or
-manually by removing the `pvpHubAnonymousId` value from your RuneLite profile data for this plugin. After it is removed,
-the plugin will generate a new random ID the next time the hidden name is needed.
+To change your hidden name, reset the stored anonymous ID. You can do this by right-clicking the Total Stats and clicking the "Regenerate PvP-Hub Hidden Name" button. You can find the same right-click menu on the button which displays your hidden name.
 
 ## Known issues
 - **Occasionally, certain attacks won't be counted**, since their animation will be cancelled/stalled and the attack will go undetected. Also known as ghost attacks. Since attack styles are currently determined using animations, I don't think it's possible to fix at the moment. This is uncommonly seen with Ice Barrage, and very common when using darts on rapid. You can notice this happen if you attack, but don't see any changes to stats (except damage dealt, which does not rely on animations). **This is generally rare enough that it's not too significant of a problem.**
