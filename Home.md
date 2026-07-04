@@ -5,7 +5,9 @@
 
 Tracks PvP performance by keeping track of various stats. Mostly useful for 1v1 PvP fights that involve overhead prayers and/or gear switching, Last Man Standing & PvP arena "NHing" being the perfect examples. Multi will cause problems.
 
-**Potentially inaccurate:** there are some imperfections and assumptions in this plugin, but it is generally accurate for most popular gear setups & spec weapons. 
+**Potentially inaccurate:** there are some imperfections and assumptions in this plugin, but it is generally accurate for most popular gear setups & spec weapons.
+
+We now have a discord to discuss the PvP Performance Tracker - feel free to join here: https://discord.gg/6akJbmgdme
 
 **🔶 1. | OP |** Tracks if you successfully hit your opponent off-prayer or not. For example, if your opponent is using protect from melee, you must hit him with magic or ranged for a successful off-pray hit.
 
@@ -37,7 +39,7 @@ This plugin is a bit of a community project at this point. Special thanks to som
 
 ### This plugin is created for the official RuneLite client only, so please refrain from contacting me for issues unrelated to RuneLite.
 
-If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `matsyir` (don't add, just DM).
+We now have a discord for PvP Performance Tracker - feel free to join here: [https://discord.gg/6akJbmgdme](https://discord.gg/6akJbmgdme). Do note that bug reports, and feature suggestions should still be created here, on GitHub. But if we're available in there, we'd be glad to help if we can.
 
 ------------------------------------------------------
 UI Overview (from 1.5.0):
@@ -253,7 +255,7 @@ If you're here to learn or improve at PvP - this plugin is just one of many ways
 ## Version History & Patch Notes
 Dates are in `yyyy-mm-dd`. You may be able to find additional details in the _PR_ link beside the version number.
 
-- 🔶`1.8.2` [PR](https://github.com/runelite/plugin-hub/pull/13187) `TBD? 2026-07-??`: Improved filter logic/efficiency. Improved overall performance & responsiveness - various UI threading optimizations. Customizable UI ~ New config options for: hide panel BG images, center vs. side-align text, and customize nearly all colors, including a dropdown for preset color styles/configurations. Various UI & code/comment improvements & clarifications. Standardized 95% of Color uses into PvpColorScheme class. Adjusted red skull placement again. Improved file format efficiency, went from 1 big .json file to .json.gz chunks. My ~700 fights went from 17.2mb to 1.2mb. Added warning on FightLogDetailFrame to clarify assumed levels & prays (the window which displays gear/levels/stats for each attack).
+- 🔶`1.8.2` [PR](https://github.com/runelite/plugin-hub/pull/13187) `2026-07-04`: Improved filter logic/efficiency. Improved overall performance & responsiveness - various UI threading optimizations. Customizable UI ~ New config options for: hide panel BG images, center vs. side-align text, and customize nearly all colors, including a dropdown for preset color styles/configurations. Various UI & code/comment improvements & clarifications. Standardized 95% of Color uses into PvpColorScheme class. Adjusted red skull placement again. Improved file format efficiency, went from 1 big .json file to .json.gz chunks. My ~700 fights went from 17.2mb to 1.2mb. Added warning on FightLogDetailFrame to clarify assumed levels & prays (the window which displays gear/levels/stats for each attack).
 - 🔶`1.8.1` [PR](https://github.com/runelite/plugin-hub/pull/13143) `2026-07-02`: Fixed filter bug introduced in `1.8.0` where no fights would appear in your panel if the filter was empty, which is most of the time/default behavior. oops! Improved filter sanitization/validation. Added new filter where you can search for >X attacks, and added tooltip to clarify filter functionality (1. RSN filter, 2. BorderStyle filter, 3. >X, <X, >=X, <=X total attacks from the client player). Moved death icon (red skull) to minimize text & flag clipping/overlapping.
 - 🔶`1.8.0` [PR](https://github.com/runelite/plugin-hub/pull/13112) `2026-06-30`: Massive UI rework - now uses images for FightPerformancePanel backgrounds. Display world flag/location instead of number by default. New border styles (aka background images) for different KO types: Spec KO, Max hit KO, and Spec Max Hit KO for now (can also filter by these). PvP-Hub: Fixes for fight merges, automatically fetch merged info from the website and display it locally. Various UI improvements, minor fixes, and some code cleanup/refactoring. Auto-backup/copy the ongoing fight history json on every plugin launch, if it was loaded successfully. Skips doing this if the backup exists and is the same size or larger than the ongoing json.
 - 🔶`1.7.8` [PR](https://github.com/runelite/plugin-hub/pull/12900) `2026-06-25`: Updated recently added "brewed/potted" column to display the full level change vs. max boost for that skill. Various QOLs and UI Improvements. If opted into PvP-Hub, you can now right click a fight to open it there, and right click total stats to reset your hidden name. The PvP-Hub Upload delay config was changed to "Instant" by default, and force-changed for anyone still on the previous default (a warning will be shown in chat if you got force-changed). Added colored statistic backgrounds, text shadows on nearly all labels.
@@ -304,6 +306,6 @@ Dates are in `yyyy-mm-dd`. You may be able to find additional details in the _PR
 - 🔶`1.0-SNAPSHOT` [PR](https://github.com/runelite/plugin-hub/pull/153) `2020-03-13`: Basic initial release: Off-pray stats only - with overlay & panel
 
 ------------------------------------------------------
-I am happy to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to contact me on Discord: `matsyir` (don't add, just DM - if you need a common server to DM, join the official Runelite discord).
+I am happy to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to join the dedicated PvP Performance tracker discord (https://discord.gg/6akJbmgdme), or just DM me: `matsyir` (don't add, just DM - if you need a common server to DM, you can join the official Runelite discord, or the tracker discord linked above).
 
 Note that I'm not super active on RS lately myself, so this project is not among my highest priorities - but I'm happy to keep supporting it, especially for significant issues that may affect most average users with average gear setups in places like LMS.
