@@ -25,11 +25,15 @@ Tracks PvP performance by keeping track of various stats. Mostly useful for 1v1 
 
 **🔶 9. | GB |** Tracks ghost barrages and their expected damage during a fight. This is likely irrelevant, unless you are fighting in PvP arena and the fight lasted over 2-3 minutes. _This data is only available for the client player, so opponents have no data._
 
-More in-depth details on all of these stats below. If you are using the plugin outside LMS, be sure to check the configuration and set the stats, ring, and crossbow ammo according to what you're most likely to use.
+More in-depth details on all of these stats can be found below below. If you are using the plugin outside LMS, be sure to check the configuration and set the stats, ring, and crossbow ammo according to what you're most likely to use.
 
-Massive thanks to [Mazhar, @maz_rs](https://twitter.com/maz_rs) for collaborating with me on this plugin. He's inspired many of the ideas and helped with a lot of the implementation - expected damage was mostly done by him, and that is definitely the most informative/valuable statistic of the plugin.
+This plugin is a bit of a community project at this point. Special thanks to some of the most notable/frequent contributors & helpers:
+- [Mazhar](https://twitter.com/maz_rs) for collaborating with me on this plugin during its initial release. He's inspired many of the ideas and helped with a lot of the implementation - expected damage was mostly done by him, and that is definitely the most informative statistic of the plugin.
+- [LogicalSolutions](https://github.com/LogicalSoIutions) for creating & hosting the entirety of the PvP-Hub, fixing the Fight Analysis/Merge process to be used in PvP-Hub, sharing good feedback, helping to test new features, and quickly submitting various fixes.
+- [Sacca](https://github.com/Sacca-1) for implementing opponent HP tracking, KO chance statistic, Hits on Robes statistic, adding support for tons of new gear & spec weapons, and also submitting various fixes.
+- Technically not contributors, but, [Pan1c 07](https://www.youtube.com/@Pan1c07) & [Lagunarium](https://www.youtube.com/@lagunarium) for frequently providing me with very detailed & valuable insights into top-1% PvPer perspectives & concerns, as well as greatly aiding in testing/improving new features.
 
-Massive thanks to [all other contributors](https://github.com/Matsyir/pvp-performance-tracker/graphs/contributors) as well! No matter how big or small your contribution, this plugin wouldn't be where it is today without everyone's help.
+[All other contributors](https://github.com/Matsyir/pvp-performance-tracker/graphs/contributors) are greatly appreciated as well! No matter how big or small your contribution, this plugin wouldn't be where it is today without everyone's help.
 
 ### This plugin is created for the official RuneLite client only, so please refrain from contacting me for issues unrelated to RuneLite.
 
@@ -228,6 +232,23 @@ If you're switching PCs or use multiple PCs and would like to include your fight
 3. On your new PC, right click the total stats panel and click "Import Fight History", paste the data, and press OK. The data should be imported from there and added to any existing stats.
 
 The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker2/FightHistoryData.json` - you may also replace this file entirely, or copy it to create a backup. You should be fine to leave backups in this folder as long as you give them a unique name, but if you want to be extra safe you should copy them elsewhere.
+
+## Helpful Resources & Guides
+If you're here to learn or improve at PvP - this plugin is just one of many ways to see your progress/mistakes & one of many tools to improve. Regardless if you're a brand new, intermediate, or veteran PvPer, there's a ton of in-game configs, other RuneLite plugins, and strange game mechanics you may not know everything about. The resource(s) below should help get you up to speed on all the basic mechanics, settings, and plugins that will help you improve in LMS, and most other PvP scenarios. These resources may or may not mention this plugin, they're not explicitly guides relating to this plugin.
+- [LMS / PvP Guide by Lagunarium](https://youtu.be/r9WX7Sx9Bww) (Jun 2026)
+
+  Even after PvPing on OSRS + RS2 for over 10 years myself (although quite casually compared to these guys), this video taught/reminded me of a few tricks, and helped me further understand the importance of certain things I already knew about. Particularly, how to optimize my client settings, and which plugins to use.
+
+  There are so many new plugins & in-game features available since ~2020 at this point. They're allowed, and most of your opponents are using these plugins - may as well level the playing field by getting every tool which you'd make use of. I strongly encourage you to watch the "Essential Plugins" section of this video regardless of your skill level. The LMS Item Upgrades TierLists may surprise you as well, at least worth peeking.
+
+  In my case, I was too stuck in my ways to turn off vial-smashing & make the change from top-switching to mid/bottom-switching, as well as turning on spell filtering/reordering. These 2 changes alone **massively** improved my 1t-barrage consistency, but there's a lot more valuable info in the video. Some of the LMS upgrade tier list decisions surprised me as well, but the explanations make sense.
+- [Example high-level fights by Pan1c, ft. Oda, Rhys, and more](https://youtu.be/Kr1u-GsV99w?t=123) (Jul 2023)
+
+  This isn't a guide by any means, just a compact compilation of very high-level fights. You can learn a lot by simply watching these and trying to understand what both players are doing, and why. These kinds of videos are just generally insightful if you're able to properly understand/analyze them. One quirk about PvP Arena is that PID never changes, so you're either off-PID the whole fight, or you have PID the whole fight.
+
+  I don't fully understand it myself, nor can I explain it, but there are some things you "should" be doing differently whether you have PID or if you're off-PID. Pan1c is off-PID during the fight at 2:03 against Rhys (Rhys has PID), and in the following fight against dbu, Pan1c has PID. For the entire fight due to the PvP Arena quirk. You can study both players' behavior to try and understand how they play differently when off-PID vs on-PID.
+
+  Another good video of high-level fights I'm a big fan of is [Westham vs. Odablock 1v1 in the Billion Dollar Race by Westham](https://youtu.be/YtPymsFFKTg) (Jun2025). It's in wildy so you won't be able to follow PID-related decisions as easily, but it's still very insightful to watch.
 
 ## Version History & Patch Notes
 Dates are in `yyyy-mm-dd`. You may be able to find additional details in the _PR_ link beside the version number.
