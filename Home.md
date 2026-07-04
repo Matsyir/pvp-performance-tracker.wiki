@@ -7,7 +7,7 @@ Tracks PvP performance by keeping track of various stats. Mostly useful for 1v1 
 
 **Potentially inaccurate:** there are some imperfections and assumptions in this plugin, but it is generally accurate for most popular gear setups & spec weapons.
 
-We now have a discord to discuss the PvP Performance Tracker - feel free to join here: https://discord.gg/6akJbmgdme
+We now have a discord to discuss the PvP Performance Tracker - feel free to join here: https://discord.gg/hg26xeJnY5
 
 **🔶 1. | OP |** Tracks if you successfully hit your opponent off-prayer or not. For example, if your opponent is using protect from melee, you must hit him with magic or ranged for a successful off-pray hit.
 
@@ -39,7 +39,7 @@ This plugin is a bit of a community project at this point. Special thanks to som
 
 ### This plugin is created for the official RuneLite client only, so please refrain from contacting me for issues unrelated to RuneLite.
 
-We now have a discord for PvP Performance Tracker - feel free to join here: [https://discord.gg/6akJbmgdme](https://discord.gg/6akJbmgdme). Do note that bug reports and feature suggestions should still be created here, on GitHub. But if we're available in there, we'd be glad to help if we can.
+We now have a discord for PvP Performance Tracker - feel free to join here: [https://discord.gg/hg26xeJnY5](https://discord.gg/hg26xeJnY5). Do note that bug reports and feature suggestions should still be created here, on GitHub. But if we're available in there, we'd be glad to help if we can.
 
 ------------------------------------------------------
 UI Overview (from 1.5.0):
@@ -304,6 +304,6 @@ Dates are in `yyyy-mm-dd`. You may be able to find additional details in the _PR
 - 🔶`1.0-SNAPSHOT` [PR](https://github.com/runelite/plugin-hub/pull/153) `2020-03-13`: Basic initial release: Off-pray stats only - with overlay & panel
 
 ------------------------------------------------------
-I am happy to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to join the dedicated PvP Performance Tracker discord (https://discord.gg/6akJbmgdme), or just DM me: `matsyir` (don't add, just DM - if you need a common server to DM, you can join the official Runelite discord, or the tracker discord linked above).
+I am happy to see other features/stats come into this plugin in the future, feel free to submit issues/suggestions & PRs. If you find a weapon that doesn't work, let me know as well. If you have any problems or questions that don't warrant a whole issue, feel free to join the dedicated PvP Performance Tracker discord (https://discord.gg/hg26xeJnY5), or DM me: `matsyir` (don't add, just DM - if you need a common server to DM, you can join the official Runelite discord, or the tracker discord linked above).
 
 Note that I'm not super active on RS lately myself, so this project is not among my highest priorities - but I'm happy to keep supporting it, especially for significant issues that may affect most average users with average gear setups in places like LMS.
