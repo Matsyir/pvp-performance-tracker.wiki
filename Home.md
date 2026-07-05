@@ -237,9 +237,9 @@ The data is saved in this file: `%userprofile%/.runelite/pvp-performance-tracker
 If you're here to learn or improve at PvP - this plugin is just one of many ways to see your progress/mistakes & one of many tools to improve. Regardless if you're a brand new, intermediate, or veteran PvPer, there's a ton of in-game configs, other RuneLite plugins, and strange game mechanics you may not know everything about. The resource(s) below should help get you up to speed on all the basic mechanics, settings, and plugins that will help you improve in LMS, and most other PvP scenarios. These resources may or may not mention this plugin, they're not explicitly guides relating to this plugin.
 - [LMS / PvP Guide by Lagunarium](https://youtu.be/r9WX7Sx9Bww) (Jun 2026)
 
-  Even after PvPing on OSRS + RS2 for over 10 years myself (although quite casually compared to these guys), this video taught/reminded me of a few tricks, and helped me further understand the importance of certain things I already knew about. Particularly, how to optimize my client settings, and which plugins to use.
-
   There are so many new plugins & in-game features available since ~2020 at this point. They're allowed, and most of your opponents are using these plugins - may as well level the playing field by getting every tool which you'd make use of. I strongly encourage you to watch the "Essential Plugins" section of this video regardless of your skill level. The LMS Item Upgrades TierLists may surprise you as well, at least worth peeking.
+
+  Even after PvPing on OSRS + RS2 for over 10 years myself (although quite casually compared to these guys), this video taught/reminded me of a few tricks, and helped me further understand the importance of certain things I already knew about. Particularly, how to optimize my client settings, and which plugins to use.
 
   In my case, I was too stuck in my ways to turn off vial-smashing & make the change from top-switching to mid/bottom-switching, as well as turning on spell filtering/reordering. These 2 changes alone **massively** improved my 1t-barrage consistency, but there's a lot more valuable info in the video. Some of the LMS upgrade tier list decisions surprised me as well, but the explanations make sense.
 - [Example high-level fights by Pan1c, ft. Oda, Rhys, and more](https://youtu.be/Kr1u-GsV99w?t=123) (Jul 2023)
