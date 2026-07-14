@@ -253,6 +253,8 @@ If you're here to learn or improve at PvP - this plugin is just one of many ways
 ## Version History & Patch Notes
 Dates are in `yyyy-mm-dd`. You may be able to find additional details in the _PR_ link beside the version number.
 
+- 🔶`1.8.6` [PR](https://github.com/runelite/plugin-hub/pull/13606) `2026-07-11`: _changelog TBD, see PR_
+- 🔶`1.8.5` [PR](https://github.com/runelite/plugin-hub/pull/13545) `2026-07-10`: _changelog TBD, see PR_
 - 🔶`1.8.4` [PR](https://github.com/runelite/plugin-hub/pull/13447) `2026-07-08`: _changelog TBD, see PR_
 - 🔶`1.8.3` [PR](https://github.com/runelite/plugin-hub/pull/13372) `2026-07-07`: - Fixed/re-applied data migration from 1.8.1->1.8.2. It only worked if you had >100 fights saved, otherwise it did nothing, and also failed to import your last chunk of up-to 100 fights. Support for seeking arrows. (Thanks to [@Sacca](https://github.com/Sacca-1) for this PR + [@LogicalSolutions](https://github.com/LogicalSoIutions) for reviewing. Fixed fight deletions not persisting. Also kept previously "broken" behavior as "Hide fight (until reload)" feature. Fixed synced fight statistics being visually inverted. (ty [@LogicalSolutions](https://github.com/LogicalSoIutions)). Include buttons to wiki + discord on panel (hide via right-click or config). Various fixes & improvements regarding recent UI changes. Replaced default orange fight border with white, keep orange only for hover.
 
